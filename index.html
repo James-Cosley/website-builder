@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Design & Custom Software | Student Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --emerald: #10b981;
+      --border: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 88px 24px 72px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 620px;
+      margin: 0 auto 34px;
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--accent);
+      color: #06121e;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { background: #7dd3fc; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .btn-outline:hover { background: var(--surface); border-color: #334155; }
+
+    /* Sections */
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .sec-head { margin-bottom: 36px; }
+    .sec-head h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 600px; }
+
+    /* Project Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+    .card:hover {
+      border-color: #334155;
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .card-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Pricing */
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.08);
+    }
+    .badge-pop {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #06121e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 12px 0 6px;
+    }
+    .price span { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+    .feat-list {
+      list-style: none;
+      margin: 20px 0 26px;
+      display: grid;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+    .feat-list li::before {
+      content: "\2713 ";
+      color: var(--emerald);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    /* Contact Form */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 760px) {
+      .contact-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 0.88rem; font-weight: 600; color: #cbd5e1; }
+    input, textarea, select {
+      background: #0b0f19;
+      border: 1px solid #334155;
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>[Your Name] Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#work">Featured Work</a>
+        <a href="#pricing">Packages</a>
+        <a href="#contact">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="pill">Available for Local & Custom Web Projects — Ramona, CA</div>
+    <h1>Fast, Modern Websites Built for Local Businesses & Creators.</h1>
+    <p>
+      I design and code custom, mobile-ready websites from scratch—helping local shops, tutors, and organizations stand out online without expensive agency fees.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn">Request a Free Mockup</a>
+      <a href="#work" class="btn-outline">View My Work</a>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head">
+      <h2>Featured Projects</h2>
+      <p>Real websites and interactive web applications built, deployed, and maintained from the ground up.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag">Editorial & News</span>
+            <span class="tag">Custom Domain</span>
+          </div>
+          <h3>The Caiman Chronicle</h3>
+          <p>
+            A full-featured digital student newspaper complete with dedicated sports coverage, daily word puzzles, and clean mobile navigation.
+          </p>
+        </div>
+        <a href="https://caimanchronicle.org" target="_blank" class="card-link">Visit Live Site →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag">EdTech Web App</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <h3>ClassDeck Study Hub</h3>
+          <p>
+            An interactive learning platform that transforms vocabulary lists into flashcards, concentration matching games, and self-grading quizzes with instant share links.
+          </p>
+        </div>
+        <a href="#contact" class="card-link">Ask About Custom Web Apps →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag">HTML5 Canvas</span>
+            <span class="tag">Interactive UI</span>
+          </div>
+          <h3>Prism Pulse</h3>
+          <p>
+            A fast-paced browser arcade game featuring custom collision physics, synthesized Web Audio sound effects, and persistent unlockable player rewards.
+          </p>
+        </div>
+        <a href="#contact" class="card-link">See Interactive Demos →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>No bloated monthly retainers. Pay once for a clean, professional site—you own your domain and code 100%.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="price-card">
+        <h3>Starter Landing Page</h3>
+        <div class="price">$125 <span>one-time</span></div>
+        <p style="color:var(--muted); font-size:0.9rem;">Ideal for local contractors, tutors, and solo businesses.</p>
+        <ul class="feat-list">
+          <li>Custom 1-page mobile-friendly design</li>
+          <li>Services, hours, location & contact info</li>
+          <li>Click-to-call & direct inquiry form</li>
+          <li>Custom domain & SSL setup</li>
+          <li>Delivered in 3–5 days</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block; text-align:center;">Choose Starter</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="badge-pop">Most Popular</div>
+        <h3>Complete Business Site</h3>
+        <div class="price">$250 <span>one-time</span></div>
+        <p style="color:var(--muted); font-size:0.9rem;">Best for restaurants, retail shops, and growing local brands.</p>
+        <ul class="feat-list">
+          <li>Up to 5 custom pages (Home, Menu/Services, About, Gallery, Contact)</li>
+          <li>Google Maps & social media integration</li>
+          <li>Search-engine friendly setup (local SEO)</li>
+          <li>2 rounds of design revisions included</li>
+          <li>30 days of free text & photo updates</li>
+        </ul>
+        <a href="#contact" class="btn" style="display:block; text-align:center;">Get Started</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Custom Interactive Tool</h3>
+        <div class="price">$350+ <span>project</span></div>
+        <p style="color:var(--muted); font-size:0.9rem;">For clubs, schools, or businesses needing custom features.</p>
+        <ul class="feat-list">
+          <li>Custom quote calculators or booking pages</li>
+          <li>Interactive quizzes, forms, or directories</li>
+          <li>Custom branding & tailored UI design</li>
+          <li>Full source code handoff</li>
+        </ul>
+        <a href="#contact" class="btn-outline" style="display:block; text-align:center;">Request Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <div>
+        <h2 style="font-size:1.8rem; margin-bottom:12px;">Let’s Build Your Website</h2>
+        <p style="color:var(--muted); margin-bottom:20px;">
+          Tell me a little bit about your business or idea. I’ll put together a free homepage preview so you can see how your new site will look before you pay a dime.
+        </p>
+        <div style="color:#cbd5e1; font-size:0.95rem; display:grid; gap:10px;">
+          <div><strong>Location:</strong> Ramona, California</div>
+          <div><strong>Turnaround:</strong> 3–7 Days for Most Sites</div>
+          <div><strong>Hosting Setup:</strong> Free or Low-Cost Hosting Options</div>
+        </div>
+      </div>
+
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label for="bizName">Your Name / Business Name</label>
+          <input type="text" id="bizName" required placeholder="e.g., Main Street Auto Care" />
+        </div>
+        <div class="form-group">
+          <label for="bizEmail">Email or Phone Number</label>
+          <input type="text" id="bizEmail" required placeholder="you@example.com or (760) 555-0199" />
+        </div>
+        <div class="form-group">
+          <label for="pkg">Package Interested In</label>
+          <select id="pkg">
+            <option>Starter Landing Page ($125)</option>
+            <option selected>Complete Business Site ($250)</option>
+            <option>Custom Interactive Tool ($350+)</option>
+            <option>Not Sure Yet — Free Mockup</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="details">What do you need on your website?</label>
+          <textarea id="details" rows="3" placeholder="Tell me about your services, menu, or goals..."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Send Message</button>
+        <p id="formMsg" style="margin-top:10px; font-size:0.9rem; color:var(--emerald); font-weight:600;"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 [Your Name] Web Studio · Built with clean HTML, CSS & JavaScript
+  </footer>
+
+  <script>
+    // Replace YOUR_EMAIL@example.com below so the form opens an email draft or connect Formspree for free
+    document.getElementById("inquiryForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("bizName").value;
+      const contact = document.getElementById("bizEmail").value;
+      const pkg = document.getElementById("pkg").value;
+      const details = document.getElementById("details").value;
+
+      const subject = encodeURIComponent(`Website Inquiry from ${name} (${pkg})`);
+      const body = encodeURIComponent(
+        `Name/Business: ${name}\nContact: ${contact}\nPackage: ${pkg}\n\nProject Details:\n${details}`
+      );
+
+      document.getElementById("formMsg").textContent = "Opening your email app to send your request...";
+      window.location.href = `mailto:YOUR_EMAIL@example.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+
+</body>
+</html>
