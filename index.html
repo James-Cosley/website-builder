@@ -186,6 +186,17 @@
     .quote strong { color: var(--accent); }
     .quote small { display: block; color: var(--muted); margin-top: 6px; }
 
+    .pay-info-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 24px;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+    .pay-info-box strong { color: var(--emerald); }
+
     .price-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -337,7 +348,7 @@
   <section id="pricing">
     <div class="sec-head">
       <h2>Simple, Transparent Pricing</h2>
-      <p>The website is a one-time Stripe payment. The web address is a separate yearly cost, and you own both.</p>
+      <p>The website is a one-time payment via PayPal or Zelle. The web address is a separate yearly cost, and you own both.</p>
     </div>
 
     <div class="domain-box">
@@ -358,7 +369,7 @@
           <li>Custom domain & SSL setup</li>
           <li>Delivered in 3–5 days</li>
         </ul>
-        <button type="button" class="btn-outline pay-btn" data-pkg="starter">Pay $125 with Stripe</button>
+        <button type="button" class="btn-outline pay-btn" data-pkg="starter">Pay $125 (PayPal / Zelle)</button>
       </div>
 
       <div class="price-card featured">
@@ -373,7 +384,7 @@
           <li>2 rounds of design revisions included</li>
           <li>30 days of free text & photo updates</li>
         </ul>
-        <button type="button" class="btn pay-btn" data-pkg="complete">Pay $250 with Stripe</button>
+        <button type="button" class="btn pay-btn" data-pkg="complete">Pay $250 (PayPal / Zelle)</button>
       </div>
 
       <div class="price-card">
@@ -386,8 +397,12 @@
           <li>Custom branding & tailored UI design</li>
           <li>Full source code handoff</li>
         </ul>
-        <button type="button" class="btn-outline pay-btn" data-pkg="custom">Pay $350 with Stripe</button>
+        <button type="button" class="btn-outline pay-btn" data-pkg="custom">Pay $350 (PayPal / Zelle)</button>
       </div>
+    </div>
+
+    <div class="pay-info-box">
+      <strong>Accepted Payments:</strong> PayPal & Zelle (one-time payment after you approve your free mockup). Select a package above or use the form below to get payment instructions.
     </div>
   </section>
 
@@ -401,6 +416,7 @@
         <div style="color:#cbd5e1; font-size:0.95rem; display:grid; gap:10px;">
           <div><strong>Name:</strong> James Cosley</div>
           <div><strong>Email:</strong> <a href="mailto:jamescosley22@gmail.com" style="color:var(--accent);">jamescosley22@gmail.com</a></div>
+          <div><strong>Payments:</strong> PayPal & Zelle</div>
           <div><strong>Location:</strong> Ramona, California</div>
           <div><strong>Turnaround:</strong> 3–7 Days for Most Sites</div>
           <div><strong>Hosting Setup:</strong> Free or Low-Cost Hosting Options</div>
@@ -431,11 +447,19 @@
           </select>
         </div>
         <div class="form-group">
+          <label for="payMethod">Preferred Payment Method</label>
+          <select id="payMethod">
+            <option value="paypal" selected>PayPal</option>
+            <option value="zelle">Zelle</option>
+            <option value="later">Decide After Free Mockup</option>
+          </select>
+        </div>
+        <div class="form-group">
           <label for="details">What do you need on your website?</label>
           <textarea id="details" rows="3" placeholder="Tell me about your services, menu, or goals..."></textarea>
         </div>
-        <button type="button" class="btn" id="payBtn" style="width:100%; margin-bottom:10px;">Pay with Stripe</button>
-        <button type="submit" class="btn-outline" style="width:100%;">Send Message Instead</button>
+        <button type="button" class="btn" id="payBtn" style="width:100%; margin-bottom:10px;">Show PayPal / Zelle Details</button>
+        <button type="submit" class="btn-outline" style="width:100%;">Send Message via Email</button>
         <p id="formMsg" style="margin-top:10px; font-size:0.9rem; color:var(--emerald); font-weight:600;"></p>
       </form>
     </div>
@@ -446,11 +470,10 @@
   </footer>
 
   <script>
-    var STRIPE = {
-      starter: "",
-      complete: "",
-      custom: ""
-    };
+    // Replace these with your PayPal.me link and Zelle email when ready
+    var PAYPAL_URL = ""; // e.g. "https://paypal.me/yourusername"
+    var ZELLE_INFO = "jamescosley22@gmail.com";
+
     var PACKAGES = {
       starter: { label: "Starter Landing Page", amount: 125 },
       complete: { label: "Complete Business Site", amount: 250 },
@@ -509,7 +532,7 @@
         yearly += " First year is " + money(price.first) + ", then " + money(price.year) + " each year after.";
         text += " First year " + money(price.first) + ", then " + money(price.year) + " per year.";
       }
-      yearly += "<small>Cloudflare Registrar price, checked December 2026. The site package is paid once with Stripe. The address is paid yearly and stays yours.</small>";
+      yearly += "<small>Cloudflare Registrar price, checked December 2026. The site package is paid once via PayPal or Zelle. The address is paid yearly and stays yours.</small>";
       return { html: yearly, text: text };
     }
 
@@ -525,7 +548,7 @@
       document.getElementById("formQuote").innerHTML = fromForm.trim() ? formQuote.html : "";
     }
 
-    function pay(pkgKey) {
+    function showPaymentInstructions(pkgKey) {
       if (pkgKey && document.getElementById("pkg")) {
         document.getElementById("pkg").value = pkgKey;
       }
@@ -534,17 +557,25 @@
         document.getElementById("bizUrl").value = url;
       }
       renderQuotes();
-      var key = document.getElementById("pkg").value;
-      var link = STRIPE[key];
-      if (link) {
-        window.location.href = link;
-        return;
-      }
+
       var pack = selectedPackage();
+      var method = document.getElementById("payMethod").value;
+      var msgEl = document.getElementById("formMsg");
       var domainText = quoteFor(document.getElementById("bizUrl").value || url).text;
-      document.getElementById("formMsg").textContent = pack.amount
-        ? "Stripe checkout is not linked yet. Send the message and I'll send a " + money(pack.amount) + " payment link."
-        : "Send a message and I'll help you pick a package before payment.";
+
+      if (method === "paypal" && PAYPAL_URL && pack.amount) {
+        window.open(PAYPAL_URL + "/" + pack.amount, "_blank");
+        msgEl.textContent = "Opened PayPal for " + money(pack.amount) + ". Please also send the form so I have your project details.";
+      } else if (method === "zelle") {
+        msgEl.textContent = pack.amount
+          ? "To pay " + money(pack.amount) + " with Zelle, send to: " + ZELLE_INFO + " (or submit the form below first for a free mockup)."
+          : "Submit the form below to get started with a free mockup before paying via Zelle.";
+      } else {
+        msgEl.textContent = pack.amount
+          ? "Package selected: " + pack.label + " (" + money(pack.amount) + "). Submit the form below and I'll send my PayPal link or Zelle details once you approve the mockup."
+          : "Submit the form below and I'll help you pick a package before payment.";
+      }
+
       document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
       if (domainText) {
         document.getElementById("details").placeholder = domainText;
@@ -561,11 +592,11 @@
     });
     document.querySelectorAll(".pay-btn").forEach(function (button) {
       button.addEventListener("click", function () {
-        pay(button.getAttribute("data-pkg"));
+        showPaymentInstructions(button.getAttribute("data-pkg"));
       });
     });
     document.getElementById("payBtn").addEventListener("click", function () {
-      pay(document.getElementById("pkg").value);
+      showPaymentInstructions(document.getElementById("pkg").value);
     });
 
     document.getElementById("inquiryForm").addEventListener("submit", function (e) {
@@ -573,6 +604,8 @@
       var name = document.getElementById("bizName").value;
       var contact = document.getElementById("bizEmail").value;
       var pack = selectedPackage();
+      var methodSelect = document.getElementById("payMethod");
+      var methodText = methodSelect.options[methodSelect.selectedIndex].text;
       var details = document.getElementById("details").value;
       var domainText = quoteFor(document.getElementById("bizUrl").value).text || "No address yet";
       var subject = encodeURIComponent("Website Inquiry from " + name + " (" + pack.label + ")");
@@ -581,6 +614,7 @@
         "\nContact: " + contact +
         "\nPackage: " + pack.label +
         "\nSite price: " + (pack.amount ? money(pack.amount) + " one-time" : "Not chosen") +
+        "\nPreferred Payment: " + methodText +
         "\nWebsite address: " + domainText +
         "\n\nProject Details:\n" + details
       );
