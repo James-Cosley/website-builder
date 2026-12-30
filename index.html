@@ -107,6 +107,7 @@
       border: none;
       cursor: pointer;
       transition: 0.15s;
+      text-align: center;
     }
     .btn:hover { background: #7dd3fc; transform: translateY(-1px); }
     .btn-outline {
@@ -117,8 +118,11 @@
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.98rem;
+      cursor: pointer;
+      text-align: center;
     }
     .btn-outline:hover { background: var(--surface); border-color: #334155; }
+    .pay-btn { display: block; width: 100%; }
 
     section {
       max-width: 1080px;
@@ -169,6 +173,18 @@
       gap: 6px;
     }
     .card-link:hover { text-decoration: underline; }
+
+    .domain-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .domain-box input { width: 100%; margin-top: 8px; }
+    .quote { margin-top: 14px; font-size: 1.05rem; }
+    .quote strong { color: var(--accent); }
+    .quote small { display: block; color: var(--muted); margin-top: 6px; }
 
     .price-card {
       background: var(--surface);
@@ -321,7 +337,13 @@
   <section id="pricing">
     <div class="sec-head">
       <h2>Simple, Transparent Pricing</h2>
-      <p>No bloated monthly retainers. Pay once for a clean, professional site—you own your domain and code 100%.</p>
+      <p>The website is a one-time Stripe payment. The web address is a separate yearly cost, and you own both.</p>
+    </div>
+
+    <div class="domain-box">
+      <label for="wantedUrl">Website address you want</label>
+      <input id="wantedUrl" type="text" placeholder="yourbusiness.com" autocomplete="off" />
+      <p class="quote" id="domainQuote">Type an address to see the yearly price.</p>
     </div>
 
     <div class="grid-3">
@@ -336,7 +358,7 @@
           <li>Custom domain & SSL setup</li>
           <li>Delivered in 3–5 days</li>
         </ul>
-        <a href="#contact" class="btn-outline" style="display:block; text-align:center;">Choose Starter</a>
+        <button type="button" class="btn-outline pay-btn" data-pkg="starter">Pay $125 with Stripe</button>
       </div>
 
       <div class="price-card featured">
@@ -351,7 +373,7 @@
           <li>2 rounds of design revisions included</li>
           <li>30 days of free text & photo updates</li>
         </ul>
-        <a href="#contact" class="btn" style="display:block; text-align:center;">Get Started</a>
+        <button type="button" class="btn pay-btn" data-pkg="complete">Pay $250 with Stripe</button>
       </div>
 
       <div class="price-card">
@@ -364,7 +386,7 @@
           <li>Custom branding & tailored UI design</li>
           <li>Full source code handoff</li>
         </ul>
-        <a href="#contact" class="btn-outline" style="display:block; text-align:center;">Request Quote</a>
+        <button type="button" class="btn-outline pay-btn" data-pkg="custom">Pay $350 with Stripe</button>
       </div>
     </div>
   </section>
@@ -395,19 +417,25 @@
           <input type="text" id="bizEmail" required placeholder="you@example.com or (760) 555-0199" />
         </div>
         <div class="form-group">
+          <label for="bizUrl">Website address you want</label>
+          <input type="text" id="bizUrl" placeholder="yourbusiness.com" autocomplete="off" />
+          <p class="quote" id="formQuote"></p>
+        </div>
+        <div class="form-group">
           <label for="pkg">Package Interested In</label>
           <select id="pkg">
-            <option>Starter Landing Page ($125)</option>
-            <option selected>Complete Business Site ($250)</option>
-            <option>Custom Interactive Tool ($350+)</option>
-            <option>Not Sure Yet — Free Mockup</option>
+            <option value="starter">Starter Landing Page ($125)</option>
+            <option value="complete" selected>Complete Business Site ($250)</option>
+            <option value="custom">Custom Interactive Tool ($350+)</option>
+            <option value="unsure">Not Sure Yet — Free Mockup</option>
           </select>
         </div>
         <div class="form-group">
           <label for="details">What do you need on your website?</label>
           <textarea id="details" rows="3" placeholder="Tell me about your services, menu, or goals..."></textarea>
         </div>
-        <button type="submit" class="btn" style="width:100%;">Send Message</button>
+        <button type="button" class="btn" id="payBtn" style="width:100%; margin-bottom:10px;">Pay with Stripe</button>
+        <button type="submit" class="btn-outline" style="width:100%;">Send Message Instead</button>
         <p id="formMsg" style="margin-top:10px; font-size:0.9rem; color:var(--emerald); font-weight:600;"></p>
       </form>
     </div>
@@ -418,20 +446,146 @@
   </footer>
 
   <script>
-    document.getElementById("inquiryForm").addEventListener("submit", function(e) {
+    var STRIPE = {
+      starter: "",
+      complete: "",
+      custom: ""
+    };
+    var PACKAGES = {
+      starter: { label: "Starter Landing Page", amount: 125 },
+      complete: { label: "Complete Business Site", amount: 250 },
+      custom: { label: "Custom Interactive Tool", amount: 350 },
+      unsure: { label: "Not Sure Yet \u2014 Free Mockup", amount: 0 }
+    };
+    var YEARLY = {
+      com: { year: 11.17, first: 11.17 },
+      net: { year: 11.86, first: 11.86 },
+      org: { year: 11.20, first: 8.50 },
+      io: { year: 50.00, first: 32.00 },
+      co: { year: 30.00, first: 30.00 },
+      ai: { year: 80.00, first: 80.00 },
+      xyz: { year: 13.50, first: 13.50 },
+      info: { year: 21.20, first: 21.20 },
+      me: { year: 16.56, first: 16.56 },
+      cc: { year: 8.00, first: 8.00 },
+      dev: { year: 12.20, first: 12.20 }
+    };
+
+    function money(n) {
+      return "$" + n.toFixed(2);
+    }
+
+    function cleanHost(value) {
+      return value.trim().toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .replace(/^www\./, "")
+        .split("/")[0]
+        .replace(/[^a-z0-9.-]/g, "");
+    }
+
+    function quoteFor(raw) {
+      var host = cleanHost(raw);
+      if (!host) {
+        return { html: "Type an address to see the yearly price.", text: "" };
+      }
+      var parts = host.split(".").filter(Boolean);
+      if (parts.length < 2) {
+        return {
+          html: "Add an ending, like <strong>.com</strong>. A .com is <strong>$11.17 per year</strong>.",
+          text: host + " needs an ending. A .com is $11.17 per year."
+        };
+      }
+      var tld = parts[parts.length - 1];
+      var price = YEARLY[tld];
+      if (!price) {
+        return {
+          html: "I don't have a published yearly price for <strong>." + tld + "</strong>. A .com is <strong>$11.17 per year</strong>.",
+          text: host + ": no listed yearly price for ." + tld + ". A .com is $11.17 per year."
+        };
+      }
+      var yearly = "<strong>" + host + "</strong> is <strong>" + money(price.year) + " per year</strong>.";
+      var text = host + " is " + money(price.year) + " per year.";
+      if (price.first !== price.year) {
+        yearly += " First year is " + money(price.first) + ", then " + money(price.year) + " each year after.";
+        text += " First year " + money(price.first) + ", then " + money(price.year) + " per year.";
+      }
+      yearly += "<small>Cloudflare Registrar price, checked December 2026. The site package is paid once with Stripe. The address is paid yearly and stays yours.</small>";
+      return { html: yearly, text: text };
+    }
+
+    function selectedPackage() {
+      return PACKAGES[document.getElementById("pkg").value] || PACKAGES.complete;
+    }
+
+    function renderQuotes() {
+      var fromPricing = document.getElementById("wantedUrl").value;
+      var fromForm = document.getElementById("bizUrl").value;
+      document.getElementById("domainQuote").innerHTML = quoteFor(fromPricing).html;
+      var formQuote = quoteFor(fromForm);
+      document.getElementById("formQuote").innerHTML = fromForm.trim() ? formQuote.html : "";
+    }
+
+    function pay(pkgKey) {
+      if (pkgKey && document.getElementById("pkg")) {
+        document.getElementById("pkg").value = pkgKey;
+      }
+      var url = document.getElementById("wantedUrl").value || document.getElementById("bizUrl").value;
+      if (url && !document.getElementById("bizUrl").value) {
+        document.getElementById("bizUrl").value = url;
+      }
+      renderQuotes();
+      var key = document.getElementById("pkg").value;
+      var link = STRIPE[key];
+      if (link) {
+        window.location.href = link;
+        return;
+      }
+      var pack = selectedPackage();
+      var domainText = quoteFor(document.getElementById("bizUrl").value || url).text;
+      document.getElementById("formMsg").textContent = pack.amount
+        ? "Stripe checkout is not linked yet. Send the message and I'll send a " + money(pack.amount) + " payment link."
+        : "Send a message and I'll help you pick a package before payment.";
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      if (domainText) {
+        document.getElementById("details").placeholder = domainText;
+      }
+    }
+
+    document.getElementById("wantedUrl").addEventListener("input", function () {
+      document.getElementById("bizUrl").value = this.value;
+      renderQuotes();
+    });
+    document.getElementById("bizUrl").addEventListener("input", function () {
+      document.getElementById("wantedUrl").value = this.value;
+      renderQuotes();
+    });
+    document.querySelectorAll(".pay-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        pay(button.getAttribute("data-pkg"));
+      });
+    });
+    document.getElementById("payBtn").addEventListener("click", function () {
+      pay(document.getElementById("pkg").value);
+    });
+
+    document.getElementById("inquiryForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("bizName").value;
-      const contact = document.getElementById("bizEmail").value;
-      const pkg = document.getElementById("pkg").value;
-      const details = document.getElementById("details").value;
-
-      const subject = encodeURIComponent(`Website Inquiry from ${name} (${pkg})`);
-      const body = encodeURIComponent(
-        `Name/Business: ${name}\nContact: ${contact}\nPackage: ${pkg}\n\nProject Details:\n${details}`
+      var name = document.getElementById("bizName").value;
+      var contact = document.getElementById("bizEmail").value;
+      var pack = selectedPackage();
+      var details = document.getElementById("details").value;
+      var domainText = quoteFor(document.getElementById("bizUrl").value).text || "No address yet";
+      var subject = encodeURIComponent("Website Inquiry from " + name + " (" + pack.label + ")");
+      var body = encodeURIComponent(
+        "Name/Business: " + name +
+        "\nContact: " + contact +
+        "\nPackage: " + pack.label +
+        "\nSite price: " + (pack.amount ? money(pack.amount) + " one-time" : "Not chosen") +
+        "\nWebsite address: " + domainText +
+        "\n\nProject Details:\n" + details
       );
-
       document.getElementById("formMsg").textContent = "Opening your email app to send your request...";
-      window.location.href = `mailto:jamescosley22@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = "mailto:jamescosley22@gmail.com?subject=" + subject + "&body=" + body;
     });
   </script>
 
