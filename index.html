@@ -198,25 +198,6 @@
       background: var(--surface-hover);
       transform: translateY(-3px);
     }
-    .card-thumb {
-      width: 100%;
-      height: 180px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      overflow: hidden;
-    }
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
     .card-body {
       padding: 24px;
       display: flex;
@@ -465,10 +446,6 @@
 
     <div class="grid-3">
       <div class="card">
-        <div class="card-thumb">
-          <!-- Replace with: <img src="running-rivals.png" alt="Running Rivals screenshot" /> -->
-          <span>Drop screenshot: running-rivals.png</span>
-        </div>
         <div class="card-body">
           <div>
             <div class="tag-row">
@@ -485,10 +462,6 @@
       </div>
 
       <div class="card">
-        <div class="card-thumb">
-          <!-- Replace with: <img src="caiman-chronicle.png" alt="The Caiman Chronicle screenshot" /> -->
-          <span>Drop screenshot: caiman-chronicle.png</span>
-        </div>
         <div class="card-body">
           <div>
             <div class="tag-row">
@@ -577,10 +550,11 @@
           <h4>Pay with PayPal</h4>
           <p>Fast online payment using PayPal balance, debit, or credit card.</p>
         </div>
-        <div class="pm-detail" id="paypalDetail">
-          Selected: <strong>Complete Business Site — $250.00</strong>
+        <div class="pm-detail">
+          Send to: <strong id="paypalTarget">lindsay5396@yahoo.com</strong><br />
+          <span id="paypalSummary" style="color:var(--muted); font-size:0.86rem;">Note: Complete Business Site ($250.00)</span>
         </div>
-        <button type="button" class="btn-paypal" id="paypalActionBtn" style="width:100%;">Open PayPal Checkout</button>
+        <button type="button" class="btn-paypal" id="copyPaypalBtn" style="width:100%;">Copy PayPal Email</button>
       </div>
 
       <div class="pm-card">
@@ -688,9 +662,8 @@
   </footer>
 
   <script>
-    // Update these with your real PayPal.Me link and Zelle email or phone number
     var PAYMENT_CONFIG = {
-      paypalMe: "", // e.g. "https://paypal.me/yourusername"
+      paypalEmail: "lindsay5396@yahoo.com",
       zelleInfo: "jamescosley22@gmail.com"
     };
 
@@ -763,11 +736,10 @@
 
     function renderPaymentSummary() {
       var pack = selectedPackage();
-      var labelText = pack.amount
-        ? pack.label + " \u2014 " + money(pack.amount)
-        : pack.label;
-      document.getElementById("paypalDetail").innerHTML =
-        "Selected: <strong>" + labelText + "</strong>";
+      document.getElementById("paypalTarget").textContent = PAYMENT_CONFIG.paypalEmail;
+      document.getElementById("paypalSummary").textContent = pack.amount
+        ? "Note: " + pack.label + " (" + money(pack.amount) + ")"
+        : "Note: Free Mockup / Package TBD";
       document.getElementById("zelleTarget").textContent = PAYMENT_CONFIG.zelleInfo;
       document.getElementById("zelleSummary").textContent = pack.amount
         ? "Memo: " + pack.label + " (" + money(pack.amount) + ")"
@@ -805,15 +777,9 @@
       selectPackageAndSync(pkgKey, "PayPal");
       var pack = selectedPackage();
       var paymentMsg = document.getElementById("paymentMsg");
-      if (PAYMENT_CONFIG.paypalMe && pack.amount) {
-        var base = PAYMENT_CONFIG.paypalMe.replace(/\/+$/, "");
-        window.open(base + "/" + pack.amount, "_blank", "noopener");
-        paymentMsg.textContent = "Opening PayPal for " + money(pack.amount) + " (" + pack.label + ").";
-        return;
-      }
       paymentMsg.textContent = pack.amount
-        ? "PayPal link isn't added yet—send the message below and I'll reply with a " + money(pack.amount) + " PayPal link."
-        : "Send a message below and I'll help you pick a package before payment.";
+        ? "Send " + money(pack.amount) + " via PayPal to " + PAYMENT_CONFIG.paypalEmail + " with \"" + pack.label + "\" in the note."
+        : "Pick a package or send a message below to get started before paying via PayPal.";
       document.getElementById("paymentDetails").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -825,6 +791,19 @@
         ? "Send " + money(pack.amount) + " via Zelle to " + PAYMENT_CONFIG.zelleInfo + " with \"" + pack.label + "\" in the memo."
         : "Pick a package or send a message below to get started before paying via Zelle.";
       document.getElementById("paymentDetails").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyText(value, label) {
+      var msg = document.getElementById("paymentMsg");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          msg.textContent = "Copied " + label + " info: " + value;
+        }).catch(function () {
+          msg.textContent = label + " info: " + value;
+        });
+      } else {
+        msg.textContent = label + " info: " + value;
+      }
     }
 
     document.getElementById("wantedUrl").addEventListener("input", function () {
@@ -849,9 +828,6 @@
       });
     });
 
-    document.getElementById("paypalActionBtn").addEventListener("click", function () {
-      payWithPayPal(document.getElementById("pkg").value);
-    });
     document.getElementById("formPaypalBtn").addEventListener("click", function () {
       payWithPayPal(document.getElementById("pkg").value);
     });
@@ -859,18 +835,11 @@
       payWithZelle(document.getElementById("pkg").value);
     });
 
+    document.getElementById("copyPaypalBtn").addEventListener("click", function () {
+      copyText(PAYMENT_CONFIG.paypalEmail, "PayPal");
+    });
     document.getElementById("copyZelleBtn").addEventListener("click", function () {
-      var zelle = PAYMENT_CONFIG.zelleInfo;
-      var msg = document.getElementById("paymentMsg");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(zelle).then(function () {
-          msg.textContent = "Copied Zelle info: " + zelle;
-        }).catch(function () {
-          msg.textContent = "Zelle info: " + zelle;
-        });
-      } else {
-        msg.textContent = "Zelle info: " + zelle;
-      }
+      copyText(PAYMENT_CONFIG.zelleInfo, "Zelle");
     });
 
     document.getElementById("inquiryForm").addEventListener("submit", function (e) {
