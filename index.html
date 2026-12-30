@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Design & Custom Software | James Cosley</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --emerald: #10b981;
+      --border: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 88px 24px 72px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 620px;
+      margin: 0 auto 34px;
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--accent);
+      color: #06121e;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: center;
+    }
+    .btn:hover { background: #7dd3fc; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-outline:hover { background: var(--surface); border-color: #334155; }
+    .pay-btn { display: block; width: 100%; }
+
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .sec-head { margin-bottom: 36px; }
+    .sec-head h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 600px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+    .card:hover {
+      border-color: #334155;
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .card-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    .domain-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .domain-box input { width: 100%; margin-top: 8px; }
+    .quote { margin-top: 14px; font-size: 1.05rem; }
+    .quote strong { color: var(--accent); }
+    .quote small { display: block; color: var(--muted); margin-top: 6px; }
+
+    .pay-info-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 24px;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+    .pay-info-box strong { color: var(--emerald); }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.08);
+    }
+    .badge-pop {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #06121e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 12px 0 6px;
+    }
+    .price span { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+    .feat-list {
+      list-style: none;
+      margin: 20px 0 26px;
+      display: grid;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+    .feat-list li::before {
+      content: "\2713 ";
+      color: var(--emerald);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 760px) {
+      .contact-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 0.88rem; font-weight: 600; color: #cbd5e1; }
+    input, textarea, select {
+      background: #0b0f19;
+      border: 1px solid #334155;
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>James Cosley Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#work">Featured Work</a>
+        <a href="#pricing">Packages</a>
+        <a href="#contact">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="pill">Available for Local & Custom Web Projects — Ramona, CA</div>
+    <h1>Fast, Modern Websites Built for Local Businesses & Creators.</h1>
+    <p>
+      I design and code custom, mobile-ready websites from scratch—helping local shops, tutors, and organizations stand out online without expensive agency fees.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn">Request a Free Mockup</a>
+      <a href="#work" class="btn-outline">View My Work</a>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head">
+      <h2>Websites I Built</h2>
+      <p>Live sites with their own domains, designed, coded, and shipped from scratch.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag">Running App</span>
+            <span class="tag">Custom Domain</span>
+          </div>
+          <h3>Running Rivals</h3>
+          <p>
+            A live training site where runners match PRs from the 100m to the marathon, log workouts, import Strava, and race weekly mileage.
+          </p>
+        </div>
+        <a href="https://runningrivels.com" target="_blank" class="card-link">runningrivels.com →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag-row">
+            <span class="tag">Editorial & News</span>
+            <span class="tag">Custom Domain</span>
+          </div>
+          <h3>The Caiman Chronicle</h3>
+          <p>
+            A full-featured digital student newspaper complete with dedicated sports coverage, daily word puzzles, and clean mobile navigation.
+          </p>
+        </div>
+        <a href="https://caimanchronicle.org" target="_blank" class="card-link">caimanchronicle.org →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>The website is a one-time payment via PayPal or Zelle. The web address is a separate yearly cost, and you own both.</p>
+    </div>
+
+    <div class="domain-box">
+      <label for="wantedUrl">Website address you want</label>
+      <input id="wantedUrl" type="text" placeholder="yourbusiness.com" autocomplete="off" />
+      <p class="quote" id="domainQuote">Type an address to see the yearly price.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="price-card">
+        <h3>Starter Landing Page</h3>
+        <div class="price">$125 <span>one-time</span></div>
+        <p style="color:var(--muted); font-size:0.9rem;">Ideal for local contractors, tutors, and solo businesses.</p>
+        <ul class="feat-list">
+          <li>Custom 1-page mobile-friendly design</li>
+          <li>Services, hours, location & contact info</li>
+          <li>Click-to-call & direct inquiry form</li>
+          <li>Custom domain & SSL setup</li>
+          <li>Delivered in 3–5 days</li>
+        </ul>
+        <button type="button" class="btn-outline pay-btn" data-pkg="starter">Pay $125 (PayPal / Zelle)</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="badge-pop">Most Popular</div>
+        <h3>Complete Business Site</h3>
+        <div class="price">$250 <span>one-time</span></div>
+        <p style="color:var(--muted); font-size:0.9rem;">Best for restaurants, retail shops, and growing local brands.</p>
+        <ul class="feat-list">
+          <li>Up to 5 custom pages (Home, Menu/Services, About, Gallery, Contact)</li>
+          <li>Google Maps & social media integration</li>
+          <li>Search-engine friendly setup (local SEO)</li>
+          <li>2 rounds of design revisions included</li>
+          <li>30 days of free text & photo updates</li>
+        </ul>
+        <button type="button" class="btn pay-btn" data-pkg="complete">Pay $250 (PayPal / Zelle)</button>
+      </div>
+
+      <div class="price-card">
+        <h3>Custom Interactive Tool</h3>
+        <div class="price">$350+ <span>project</span></div>
+        <p style="color:var(--muted); font-size:0.9rem;">For clubs, schools, or businesses needing custom features.</p>
+        <ul class="feat-list">
+          <li>Custom quote calculators or booking pages</li>
+          <li>Interactive quizzes, forms, or directories</li>
+          <li>Custom branding & tailored UI design</li>
+          <li>Full source code handoff</li>
+        </ul>
+        <button type="button" class="btn-outline pay-btn" data-pkg="custom">Pay $350 (PayPal / Zelle)</button>
+      </div>
+    </div>
+
+    <div class="pay-info-box">
+      <strong>Accepted Payments:</strong> PayPal & Zelle (one-time payment after you approve your free mockup). Select a package above or use the form below to get payment instructions.
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <div>
+        <h2 style="font-size:1.8rem; margin-bottom:12px;">Let’s Build Your Website</h2>
+        <p style="color:var(--muted); margin-bottom:20px;">
+          Tell me a little bit about your business or idea. I’ll put together a free homepage preview so you can see how your new site will look before you pay a dime.
+        </p>
+        <div style="color:#cbd5e1; font-size:0.95rem; display:grid; gap:10px;">
+          <div><strong>Name:</strong> James Cosley</div>
+          <div><strong>Email:</strong> <a href="mailto:jamescosley22@gmail.com" style="color:var(--accent);">jamescosley22@gmail.com</a></div>
+          <div><strong>Payments:</strong> PayPal & Zelle</div>
+          <div><strong>Location:</strong> Ramona, California</div>
+          <div><strong>Turnaround:</strong> 3–7 Days for Most Sites</div>
+          <div><strong>Hosting Setup:</strong> Free or Low-Cost Hosting Options</div>
+        </div>
+      </div>
+
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label for="bizName">Your Name / Business Name</label>
+          <input type="text" id="bizName" required placeholder="e.g., Main Street Auto Care" />
+        </div>
+        <div class="form-group">
+          <label for="bizEmail">Email or Phone Number</label>
+          <input type="text" id="bizEmail" required placeholder="you@example.com or (760) 555-0199" />
+        </div>
+        <div class="form-group">
+          <label for="bizUrl">Website address you want</label>
+          <input type="text" id="bizUrl" placeholder="yourbusiness.com" autocomplete="off" />
+          <p class="quote" id="formQuote"></p>
+        </div>
+        <div class="form-group">
+          <label for="pkg">Package Interested In</label>
+          <select id="pkg">
+            <option value="starter">Starter Landing Page ($125)</option>
+            <option value="complete" selected>Complete Business Site ($250)</option>
+            <option value="custom">Custom Interactive Tool ($350+)</option>
+            <option value="unsure">Not Sure Yet — Free Mockup</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="payMethod">Preferred Payment Method</label>
+          <select id="payMethod">
+            <option value="paypal" selected>PayPal</option>
+            <option value="zelle">Zelle</option>
+            <option value="later">Decide After Free Mockup</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="details">What do you need on your website?</label>
+          <textarea id="details" rows="3" placeholder="Tell me about your services, menu, or goals..."></textarea>
+        </div>
+        <button type="button" class="btn" id="payBtn" style="width:100%; margin-bottom:10px;">Show PayPal / Zelle Details</button>
+        <button type="submit" class="btn-outline" style="width:100%;">Send Message via Email</button>
+        <p id="formMsg" style="margin-top:10px; font-size:0.9rem; color:var(--emerald); font-weight:600;"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 James Cosley Web Studio · Built with clean HTML, CSS & JavaScript
+  </footer>
+
+  <script>
+    // Replace these with your PayPal.me link and Zelle email when ready
+    var PAYPAL_URL = ""; // e.g. "https://paypal.me/yourusername"
+    var ZELLE_INFO = "jamescosley22@gmail.com";
+
+    var PACKAGES = {
+      starter: { label: "Starter Landing Page", amount: 125 },
+      complete: { label: "Complete Business Site", amount: 250 },
+      custom: { label: "Custom Interactive Tool", amount: 350 },
+      unsure: { label: "Not Sure Yet \u2014 Free Mockup", amount: 0 }
+    };
+    var YEARLY = {
+      com: { year: 11.17, first: 11.17 },
+      net: { year: 11.86, first: 11.86 },
+      org: { year: 11.20, first: 8.50 },
+      io: { year: 50.00, first: 32.00 },
+      co: { year: 30.00, first: 30.00 },
+      ai: { year: 80.00, first: 80.00 },
+      xyz: { year: 13.50, first: 13.50 },
+      info: { year: 21.20, first: 21.20 },
+      me: { year: 16.56, first: 16.56 },
+      cc: { year: 8.00, first: 8.00 },
+      dev: { year: 12.20, first: 12.20 }
+    };
+
+    function money(n) {
+      return "$" + n.toFixed(2);
+    }
+
+    function cleanHost(value) {
+      return value.trim().toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .replace(/^www\./, "")
+        .split("/")[0]
+        .replace(/[^a-z0-9.-]/g, "");
+    }
+
+    function quoteFor(raw) {
+      var host = cleanHost(raw);
+      if (!host) {
+        return { html: "Type an address to see the yearly price.", text: "" };
+      }
+      var parts = host.split(".").filter(Boolean);
+      if (parts.length < 2) {
+        return {
+          html: "Add an ending, like <strong>.com</strong>. A .com is <strong>$11.17 per year</strong>.",
+          text: host + " needs an ending. A .com is $11.17 per year."
+        };
+      }
+      var tld = parts[parts.length - 1];
+      var price = YEARLY[tld];
+      if (!price) {
+        return {
+          html: "I don't have a published yearly price for <strong>." + tld + "</strong>. A .com is <strong>$11.17 per year</strong>.",
+          text: host + ": no listed yearly price for ." + tld + ". A .com is $11.17 per year."
+        };
+      }
+      var yearly = "<strong>" + host + "</strong> is <strong>" + money(price.year) + " per year</strong>.";
+      var text = host + " is " + money(price.year) + " per year.";
+      if (price.first !== price.year) {
+        yearly += " First year is " + money(price.first) + ", then " + money(price.year) + " each year after.";
+        text += " First year " + money(price.first) + ", then " + money(price.year) + " per year.";
+      }
+      yearly += "<small>Cloudflare Registrar price, checked December 2026. The site package is paid once via PayPal or Zelle. The address is paid yearly and stays yours.</small>";
+      return { html: yearly, text: text };
+    }
+
+    function selectedPackage() {
+      return PACKAGES[document.getElementById("pkg").value] || PACKAGES.complete;
+    }
+
+    function renderQuotes() {
+      var fromPricing = document.getElementById("wantedUrl").value;
+      var fromForm = document.getElementById("bizUrl").value;
+      document.getElementById("domainQuote").innerHTML = quoteFor(fromPricing).html;
+      var formQuote = quoteFor(fromForm);
+      document.getElementById("formQuote").innerHTML = fromForm.trim() ? formQuote.html : "";
+    }
+
+    function showPaymentInstructions(pkgKey) {
+      if (pkgKey && document.getElementById("pkg")) {
+        document.getElementById("pkg").value = pkgKey;
+      }
+      var url = document.getElementById("wantedUrl").value || document.getElementById("bizUrl").value;
+      if (url && !document.getElementById("bizUrl").value) {
+        document.getElementById("bizUrl").value = url;
+      }
+      renderQuotes();
+
+      var pack = selectedPackage();
+      var method = document.getElementById("payMethod").value;
+      var msgEl = document.getElementById("formMsg");
+      var domainText = quoteFor(document.getElementById("bizUrl").value || url).text;
+
+      if (method === "paypal" && PAYPAL_URL && pack.amount) {
+        window.open(PAYPAL_URL + "/" + pack.amount, "_blank");
+        msgEl.textContent = "Opened PayPal for " + money(pack.amount) + ". Please also send the form so I have your project details.";
+      } else if (method === "zelle") {
+        msgEl.textContent = pack.amount
+          ? "To pay " + money(pack.amount) + " with Zelle, send to: " + ZELLE_INFO + " (or submit the form below first for a free mockup)."
+          : "Submit the form below to get started with a free mockup before paying via Zelle.";
+      } else {
+        msgEl.textContent = pack.amount
+          ? "Package selected: " + pack.label + " (" + money(pack.amount) + "). Submit the form below and I'll send my PayPal link or Zelle details once you approve the mockup."
+          : "Submit the form below and I'll help you pick a package before payment.";
+      }
+
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      if (domainText) {
+        document.getElementById("details").placeholder = domainText;
+      }
+    }
+
+    document.getElementById("wantedUrl").addEventListener("input", function () {
+      document.getElementById("bizUrl").value = this.value;
+      renderQuotes();
+    });
+    document.getElementById("bizUrl").addEventListener("input", function () {
+      document.getElementById("wantedUrl").value = this.value;
+      renderQuotes();
+    });
+    document.querySelectorAll(".pay-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        showPaymentInstructions(button.getAttribute("data-pkg"));
+      });
+    });
+    document.getElementById("payBtn").addEventListener("click", function () {
+      showPaymentInstructions(document.getElementById("pkg").value);
+    });
+
+    document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("bizName").value;
+      var contact = document.getElementById("bizEmail").value;
+      var pack = selectedPackage();
+      var methodSelect = document.getElementById("payMethod");
+      var methodText = methodSelect.options[methodSelect.selectedIndex].text;
+      var details = document.getElementById("details").value;
+      var domainText = quoteFor(document.getElementById("bizUrl").value).text || "No address yet";
+      var subject = encodeURIComponent("Website Inquiry from " + name + " (" + pack.label + ")");
+      var body = encodeURIComponent(
+        "Name/Business: " + name +
+        "\nContact: " + contact +
+        "\nPackage: " + pack.label +
+        "\nSite price: " + (pack.amount ? money(pack.amount) + " one-time" : "Not chosen") +
+        "\nPreferred Payment: " + methodText +
+        "\nWebsite address: " + domainText +
+        "\n\nProject Details:\n" + details
+      );
+      document.getElementById("formMsg").textContent = "Opening your email app to send your request...";
+      window.location.href = "mailto:jamescosley22@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+
+</body>
+</html>
