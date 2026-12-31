@@ -468,6 +468,81 @@
             </button>
           </div>
         </div>
+
+        <!-- Order Confirmation Form (FormSubmit) -->
+        <div class="mt-8 rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-5 border-b border-slate-200">
+            <div>
+              <span class="inline-flex px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Step 2 &bull; Confirm Order</span>
+              <h3 class="mt-2 text-xl sm:text-2xl font-extrabold text-brand-dark">I Sent Payment &mdash; Send Order Alert</h3>
+              <p class="mt-1 text-sm text-slate-600">Already sent your payment via PayPal or Zelle? Submit this form so James gets your exact quote and project details immediately.</p>
+            </div>
+            <div class="shrink-0 rounded-2xl bg-brand-soft border border-slate-200 px-4 py-3 text-left sm:text-right">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Order Total</p>
+              <p id="orderFormTotal" class="text-2xl font-extrabold text-brand-dark">$262</p>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Synced Quote Summary</p>
+            <p id="orderFormSummary" class="mt-1 text-xs text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <form id="orderConfirmForm" action="https://formsubmit.co/jamescosley22@gmail.com" method="POST" class="mt-5 space-y-4">
+            <input type="hidden" name="_subject" id="orderSubjectField" value="New Website Order — James Cosley Studio" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <!-- Auto-filled from Quote Calculator -->
+            <input type="hidden" name="Package" id="orderPackageField" value="" />
+            <input type="hidden" name="Extra_Pages" id="orderPagesField" value="" />
+            <input type="hidden" name="Add_Ons" id="orderAddonsField" value="" />
+            <input type="hidden" name="Domain_Option" id="orderDomainField" value="" />
+            <input type="hidden" name="Nonprofit_Discount" id="orderDiscountField" value="" />
+            <input type="hidden" name="Estimated_Total" id="orderTotalField" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="orderName" class="block text-sm font-semibold text-brand-dark">Your Name <span class="text-rose-500">*</span></label>
+                <input id="orderName" name="Client_Name" type="text" required placeholder="Jane Doe" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+              </div>
+              <div>
+                <label for="orderEmail" class="block text-sm font-semibold text-brand-dark">Your Email <span class="text-rose-500">*</span></label>
+                <input id="orderEmail" name="email" type="email" required placeholder="you@example.com" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="orderOrg" class="block text-sm font-semibold text-brand-dark">Business or Nonprofit</label>
+                <input id="orderOrg" name="Organization" type="text" placeholder="Organization name" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+              </div>
+              <div>
+                <label for="orderMethod" class="block text-sm font-semibold text-brand-dark">Payment Method Sent <span class="text-rose-500">*</span></label>
+                <select id="orderMethod" name="Payment_Method" required class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                  <option value="PayPal (lindsay5396@yahoo.com)">PayPal (lindsay5396@yahoo.com)</option>
+                  <option value="Zelle (jamescosley22@gmail.com)">Zelle (jamescosley22@gmail.com)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="orderRef" class="block text-sm font-semibold text-brand-dark">Payment Sender Name / Confirmation Note</label>
+              <input id="orderRef" name="Payment_Reference" type="text" placeholder="e.g., Paid under Jane Doe / PayPal transaction note" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+            </div>
+
+            <div>
+              <label for="orderNotes" class="block text-sm font-semibold text-brand-dark">Project / Domain Notes</label>
+              <textarea id="orderNotes" name="Project_Notes" rows="3" placeholder="Preferred domain name, pages you need, or any links/info to include..." class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"></textarea>
+            </div>
+
+            <button id="orderSubmitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer">
+              Confirm Order &amp; Email James
+            </button>
+
+            <div id="orderStatus" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -850,6 +925,25 @@
       if (q.isNonprofit) parts.push(`Nonprofit discount (-$${q.discount})`);
       parts.push(q.domVal > 0 ? `Est. domain (~$${q.domVal}/yr)` : q.domLabel + ' ($0)');
       calcBreakdown.textContent = parts.join(' • ');
+
+      // Sync Order Confirmation Form with live quote
+      const orderFormTotal = document.getElementById('orderFormTotal');
+      const orderFormSummary = document.getElementById('orderFormSummary');
+      const totalLabel = '$' + q.total + (q.pkgVal === 350 ? '+' : '');
+      if (orderFormTotal) orderFormTotal.textContent = totalLabel;
+      if (orderFormSummary) orderFormSummary.textContent = parts.join(' • ');
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal('orderSubjectField', `New Website Order (${totalLabel}) — ${q.pkgLabel}`);
+      setVal('orderPackageField', `${q.pkgLabel} ($${q.pkgVal})`);
+      setVal('orderPagesField', `${q.extraPages} (+$${q.extraCost})`);
+      setVal('orderAddonsField', q.selectedAddons.length ? q.selectedAddons.map((a) => `${a.label} (+$${a.price})`).join(', ') : 'None');
+      setVal('orderDomainField', q.domVal > 0 ? `${q.domLabel}` : `${q.domLabel} ($0)`);
+      setVal('orderDiscountField', q.isNonprofit ? `20% applied (-$${q.discount})` : 'None');
+      setVal('orderTotalField', totalLabel);
     }
 
     [calcPackage, calcDomain, calcPages, calcNonprofit, ...calcAddons].forEach((el) => {
@@ -937,6 +1031,48 @@
         item.setAttribute('data-open', String(!isOpen));
       });
     });
+
+    // Order Confirmation Form (FormSubmit AJAX with instant feedback)
+    const orderConfirmForm = document.getElementById('orderConfirmForm');
+    const orderSubmitBtn = document.getElementById('orderSubmitBtn');
+    const orderStatus = document.getElementById('orderStatus');
+
+    if (orderConfirmForm) {
+      orderConfirmForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        updateQuote();
+        orderSubmitBtn.disabled = true;
+        orderSubmitBtn.textContent = 'Sending Order Alert...';
+        orderStatus.classList.add('hidden');
+
+        try {
+          const formData = new FormData(orderConfirmForm);
+          const response = await fetch('https://formsubmit.co/ajax/jamescosley22@gmail.com', {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: formData
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data.success === 'false') {
+            throw new Error(data.message || 'Submission failed');
+          }
+          orderStatus.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+          orderStatus.textContent = 'Order confirmation sent! James has your quote and payment details and will follow up shortly after verifying your PayPal/Zelle transfer.';
+          orderStatus.classList.remove('hidden');
+          showToast('Order confirmation sent to James!');
+          orderConfirmForm.reset();
+          updateQuote();
+        } catch (err) {
+          orderStatus.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+          orderStatus.textContent = 'Could not send automatically right now. Submitting through FormSubmit directly...';
+          orderStatus.classList.remove('hidden');
+          orderConfirmForm.submit();
+        } finally {
+          orderSubmitBtn.disabled = false;
+          orderSubmitBtn.textContent = 'Confirm Order & Email James';
+        }
+      });
+    }
   </script>
 </body>
 </html>
