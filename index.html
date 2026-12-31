@@ -263,8 +263,10 @@
             </div>
 
             <div>
-              <label for="calcDomain" class="block text-sm font-semibold text-brand-dark">Custom Domain (estimated yearly registrar cost)</label>
+              <label for="calcDomain" class="block text-sm font-semibold text-brand-dark">Custom Domain / URL Option</label>
               <select id="calcDomain" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                <option value="0" data-label="Free URL (.onrender.com or .streamlit.app)">Free URL (.onrender.com or .streamlit.app) — $0</option>
+                <option value="0" data-label="Free URL (.github.io or .netlify.app)">Free URL (.github.io or .netlify.app) — $0</option>
                 <option value="0" data-label="I already own a domain">I already own a domain — $0</option>
                 <option value="12" data-label=".com / .org domain (~$12/yr)" selected>.com or .org domain — ~$12/yr</option>
                 <option value="25" data-label="Specialty domain (~$25/yr)">Specialty domain (.studio, .co, etc.) — ~$25/yr</option>
@@ -279,6 +281,47 @@
               <div class="flex justify-between text-[11px] text-slate-500 mt-1">
                 <span>0 included</span>
                 <span>+$30 per extra page</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="block text-sm font-semibold text-brand-dark mb-2">Optional Add-Ons</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-brand-blue/50 cursor-pointer">
+                  <input type="checkbox" class="calc-addon mt-0.5 h-4 w-4 accent-brand-blue rounded cursor-pointer" value="35" data-label="Basic Logo & Color Palette" />
+                  <span class="text-xs">
+                    <span class="font-semibold text-brand-dark block">Basic Logo &amp; Colors</span>
+                    <span class="text-slate-500">+$35 one-time</span>
+                  </span>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-brand-blue/50 cursor-pointer">
+                  <input type="checkbox" class="calc-addon mt-0.5 h-4 w-4 accent-brand-blue rounded cursor-pointer" value="25" data-label="Photo Gallery & Events Section" />
+                  <span class="text-xs">
+                    <span class="font-semibold text-brand-dark block">Gallery &amp; Events</span>
+                    <span class="text-slate-500">+$25 one-time</span>
+                  </span>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-brand-blue/50 cursor-pointer">
+                  <input type="checkbox" class="calc-addon mt-0.5 h-4 w-4 accent-brand-blue rounded cursor-pointer" value="25" data-label="Google Maps & Local SEO Setup" />
+                  <span class="text-xs">
+                    <span class="font-semibold text-brand-dark block">Maps &amp; Local SEO</span>
+                    <span class="text-slate-500">+$25 one-time</span>
+                  </span>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-brand-blue/50 cursor-pointer">
+                  <input type="checkbox" class="calc-addon mt-0.5 h-4 w-4 accent-brand-blue rounded cursor-pointer" value="40" data-label="Rush 3-Day Turnaround" />
+                  <span class="text-xs">
+                    <span class="font-semibold text-brand-dark block">Rush 3-Day Delivery</span>
+                    <span class="text-slate-500">+$40 one-time</span>
+                  </span>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 hover:border-brand-blue/50 cursor-pointer sm:col-span-2">
+                  <input type="checkbox" class="calc-addon mt-0.5 h-4 w-4 accent-brand-blue rounded cursor-pointer" value="20" data-label="First Month of Updates & Edits" />
+                  <span class="text-xs">
+                    <span class="font-semibold text-brand-dark block">First Month of Updates &amp; Edits</span>
+                    <span class="text-slate-500">+$20 for text, photo, or event updates after launch</span>
+                  </span>
+                </label>
               </div>
             </div>
 
@@ -417,7 +460,7 @@
               <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </button>
             <div class="faq-content px-5">
-              <p class="pb-4 text-sm text-slate-600 leading-relaxed">If you already own a domain, I'll connect it for free. If you need a new one, typical .com or .org domains cost around $12/year directly from a registrar, and I can walk you through connecting it.</p>
+              <p class="pb-4 text-sm text-slate-600 leading-relaxed">No! You can launch completely free on a <strong>.onrender.com</strong> or <strong>.streamlit.app</strong> URL. If you already own a custom domain, I'll connect it for free. If you want a new .com or .org domain, those typically cost around $12/year directly from a registrar.</p>
             </div>
           </div>
         </div>
@@ -692,6 +735,7 @@
     const calcPages = document.getElementById('calcPages');
     const calcPagesVal = document.getElementById('calcPagesVal');
     const calcNonprofit = document.getElementById('calcNonprofit');
+    const calcAddons = Array.from(document.querySelectorAll('.calc-addon'));
     const calcTotal = document.getElementById('calcTotal');
     const calcBreakdown = document.getElementById('calcBreakdown');
 
@@ -702,11 +746,15 @@
       const domLabel = calcDomain.options[calcDomain.selectedIndex].dataset.label;
       const extraPages = Number(calcPages.value) || 0;
       const extraCost = extraPages * 30;
-      const baseService = pkgVal + extraCost;
+      const selectedAddons = calcAddons
+        .filter((cb) => cb.checked)
+        .map((cb) => ({ label: cb.dataset.label, price: Number(cb.value) || 0 }));
+      const addonCost = selectedAddons.reduce((sum, a) => sum + a.price, 0);
+      const baseService = pkgVal + extraCost + addonCost;
       const isNonprofit = calcNonprofit.checked;
       const discount = isNonprofit ? Math.round(baseService * 0.2) : 0;
       const total = baseService - discount + domVal;
-      return { pkgVal, pkgLabel, domVal, domLabel, extraPages, extraCost, isNonprofit, discount, total };
+      return { pkgVal, pkgLabel, domVal, domLabel, extraPages, extraCost, selectedAddons, addonCost, isNonprofit, discount, total };
     }
 
     function updateQuote() {
@@ -715,12 +763,13 @@
       calcTotal.textContent = '$' + q.total + (q.pkgVal === 350 ? '+' : '');
       const parts = [`${q.pkgLabel} ($${q.pkgVal})`];
       if (q.extraPages > 0) parts.push(`${q.extraPages} extra page${q.extraPages > 1 ? 's' : ''} (+$${q.extraCost})`);
+      q.selectedAddons.forEach((a) => parts.push(`${a.label} (+$${a.price})`));
       if (q.isNonprofit) parts.push(`Nonprofit discount (-$${q.discount})`);
-      parts.push(q.domVal > 0 ? `Est. domain (~$${q.domVal}/yr)` : 'Existing domain ($0)');
+      parts.push(q.domVal > 0 ? `Est. domain (~$${q.domVal}/yr)` : q.domLabel + ' ($0)');
       calcBreakdown.textContent = parts.join(' • ');
     }
 
-    [calcPackage, calcDomain, calcPages, calcNonprofit].forEach((el) => {
+    [calcPackage, calcDomain, calcPages, calcNonprofit, ...calcAddons].forEach((el) => {
       el.addEventListener('input', updateQuote);
       el.addEventListener('change', updateQuote);
     });
@@ -747,6 +796,7 @@
         'I put together an estimate on your website calculator:',
         `- Package: ${q.pkgLabel} ($${q.pkgVal})`,
         `- Extra pages: ${q.extraPages} (+$${q.extraCost})`,
+        q.selectedAddons.length ? `- Add-ons: ${q.selectedAddons.map((a) => `${a.label} (+$${a.price})`).join(', ')}` : null,
         `- Domain: ${q.domLabel}`,
         q.isNonprofit ? `- Nonprofit 20% discount: -$${q.discount}` : null,
         `- Estimated total: $${q.total}${q.pkgVal === 350 ? '+' : ''}`,
