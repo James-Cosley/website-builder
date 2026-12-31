@@ -1,871 +1,809 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web Design & Custom Software | James Cosley</title>
-
-  <!-- Open Graph / Social Preview Tags -->
-  <meta property="og:title" content="James Cosley Studio — Custom Web Design" />
-  <meta property="og:description" content="Fast, modern, mobile-ready websites built from scratch for local businesses, clubs, and creators." />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="James Cosley Studio — Custom Web Design" />
-  <meta name="twitter:description" content="Fast, modern, mobile-ready websites built from scratch." />
-
+  <title>James Cosley Studio | Local Web Design in Ramona, CA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#0F172A',
+              blue: '#2563EB',
+              indigo: '#1D4ED8',
+              accent: '#F59E0B',
+              soft: '#F8FAFC',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #0b0f19;
-      --surface: #131a2a;
-      --surface-hover: #1a2338;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --emerald: #10b981;
-      --paypal: #0070ba;
-      --paypal-hover: #0086e0;
-      --zelle: #6d1ed4;
-      --zelle-hover: #8238e6;
-      --border: #1e293b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 15, 25, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-    }
-    .nav-links { display: flex; gap: 24px; font-size: 0.95rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-
-    .hero {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 88px 24px 72px;
-      text-align: center;
-    }
-    .pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1px;
-      max-width: 780px;
-      margin: 0 auto 20px;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.12rem;
-      max-width: 620px;
-      margin: 0 auto 34px;
-    }
-    .hero-btns {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      background: var(--accent);
-      color: #06121e;
-      font-weight: 700;
-      padding: 13px 26px;
-      border-radius: 8px;
-      font-size: 0.98rem;
-      border: none;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: center;
-    }
-    .btn:hover { background: #7dd3fc; transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 13px 26px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: center;
-    }
-    .btn-outline:hover { background: var(--surface); border-color: #334155; }
-    .btn-paypal {
-      background: var(--paypal);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: center;
-    }
-    .btn-paypal:hover { background: var(--paypal-hover); transform: translateY(-1px); }
-    .btn-zelle {
-      background: var(--zelle);
-      color: #ffffff;
-      font-weight: 700;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: center;
-    }
-    .btn-zelle:hover { background: var(--zelle-hover); transform: translateY(-1px); }
-    .pay-btn-group {
-      display: grid;
-      gap: 8px;
-      margin-top: auto;
-    }
-    .pay-btn { display: block; width: 100%; }
-
-    section {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 64px 24px;
-    }
-    .sec-head { margin-bottom: 36px; }
-    .sec-head h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); max-width: 600px; }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: 0.2s;
-    }
-    .card:hover {
-      border-color: #334155;
-      background: var(--surface-hover);
-      transform: translateY(-3px);
-    }
-    .card-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-    }
-    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: #1e293b;
-      color: #cbd5e1;
-    }
-    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
-    .card-link {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .card-link:hover { text-decoration: underline; }
-
-    .domain-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 28px;
-    }
-    .domain-box input { width: 100%; margin-top: 8px; }
-    .quote { margin-top: 14px; font-size: 1.05rem; }
-    .quote strong { color: var(--accent); }
-    .quote small { display: block; color: var(--muted); margin-top: 6px; }
-
-    .price-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-    .price-card.featured {
-      border-color: var(--accent);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.08);
-    }
-    .badge-pop {
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      background: var(--accent);
-      color: #06121e;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-    .price {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin: 12px 0 6px;
-    }
-    .price span { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
-    .feat-list {
-      list-style: none;
-      margin: 20px 0 26px;
-      display: grid;
-      gap: 10px;
-      color: #cbd5e1;
-      font-size: 0.94rem;
-    }
-    .feat-list li::before {
-      content: "\2713 ";
-      color: var(--emerald);
-      font-weight: 800;
-      margin-right: 6px;
-    }
-
-    .payment-methods-box {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .pm-card {
-      background: #0b0f19;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .pm-card h4 {
-      font-size: 1.08rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .pm-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .pm-detail {
-      background: var(--surface);
-      border: 1px dashed #334155;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      color: #e2e8f0;
-      word-break: break-word;
-    }
-    .pm-status {
-      grid-column: 1 / -1;
-      font-size: 0.9rem;
-      color: var(--emerald);
-      font-weight: 600;
-      min-height: 1.2em;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 12px;
-    }
-    details.faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 22px;
-      transition: 0.15s;
-    }
-    details.faq-item[open] {
-      border-color: #334155;
-    }
-    details.faq-item summary {
-      font-weight: 700;
-      font-size: 1.02rem;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    details.faq-item summary::after {
-      content: "+";
-      color: var(--accent);
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-    details.faq-item[open] summary::after {
-      content: "\2212";
-    }
-    details.faq-item p {
-      color: var(--muted);
-      margin-top: 12px;
-      font-size: 0.95rem;
-    }
-
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-    @media (max-width: 760px) {
-      .contact-box,
-      .payment-methods-box { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    label { font-size: 0.88rem; font-weight: 600; color: #cbd5e1; }
-    input, textarea, select {
-      background: #0b0f19;
-      border: 1px solid #334155;
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 28px 24px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 40px;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .card-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-lift:hover { transform: translateY(-3px); box-shadow: 0 20px 38px -18px rgba(15, 23, 42, 0.2); }
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+    .faq-item[data-open="true"] .faq-content { max-height: 260px; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
   </style>
 </head>
-<body>
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
 
-  <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand">
-        <span class="brand-dot"></span>
-        <span>James Cosley Studio</span>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-brand-dark text-white flex items-center justify-center font-extrabold text-sm shadow-sm">JC</div>
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-base font-extrabold text-brand-dark tracking-tight">James Cosley Studio</span>
+          <span class="block text-[11px] text-slate-500 font-medium">Ramona, California</span>
+        </div>
       </a>
-      <nav class="nav-links">
-        <a href="#work">Featured Work</a>
-        <a href="#pricing">Packages</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Start a Project</a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#work" class="hover:text-brand-blue transition-colors">Work</a>
+        <a href="#pricing" class="hover:text-brand-blue transition-colors">Pricing</a>
+        <a href="#quote" class="hover:text-brand-blue transition-colors">Quote Calculator</a>
+        <a href="#payment" class="hover:text-brand-blue transition-colors">Payment</a>
+        <a href="#faq" class="hover:text-brand-blue transition-colors">FAQ</a>
       </nav>
+
+      <div class="hidden md:flex items-center gap-2">
+        <button id="navEmailBtn" type="button" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-indigo text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+          Send Email
+        </button>
+      </div>
+
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 cursor-pointer">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+      <a href="#work" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Work</a>
+      <a href="#pricing" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Pricing</a>
+      <a href="#quote" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Quote Calculator</a>
+      <a href="#payment" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Payment</a>
+      <a href="#faq" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">FAQ</a>
+      <button id="mobileEmailBtn" type="button" class="w-full mt-2 px-4 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold cursor-pointer">
+        Send Email
+      </button>
     </div>
   </header>
 
-  <div class="hero">
-    <div class="pill">Available for Custom Web Projects — Ramona, CA</div>
-    <h1>Fast, Modern Websites Built for Local Businesses & Creators.</h1>
-    <p>
-      I design and code custom, mobile-ready websites from scratch—helping local shops, clubs, and organizations stand out online.
-    </p>
-    <div class="hero-btns">
-      <a href="#contact" class="btn">Request a Free Mockup</a>
-      <a href="#work" class="btn-outline">View My Work</a>
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-brand-dark to-blue-950 text-white py-20 sm:py-28">
+      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#60A5FA 1px, transparent 1px); background-size: 28px 28px;"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-blue-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Free Homepage Preview Before You Pay
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl mx-auto">
+          Clean, Mobile-Ready Websites for Local Businesses &amp; Nonprofits.
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          I build fast, custom websites for North County clubs, rescues, and small businesses—with zero monthly platform lock-in. See a free homepage preview first, and only move forward if you love it.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <button id="heroPreviewBtn" type="button" class="px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-bold text-sm sm:text-base shadow-lg transition-colors cursor-pointer">
+            Request Free Preview
+          </button>
+          <a href="#quote" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base transition-colors">
+            Calculate a Quote
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Portfolio -->
+    <section id="work" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-blue">Selected Projects</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Recent Websites Built</h2>
+          <p class="mt-2 text-slate-600">Real projects designed for fast loading, clean reading, and easy mobile use.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Running Rivals -->
+          <article class="card-lift rounded-2xl border border-slate-200 overflow-hidden bg-white flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-emerald-600 to-teal-900 p-6 flex flex-col justify-between text-white">
+              <span class="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">Web App</span>
+              <div>
+                <h3 class="text-2xl font-extrabold">Running Rivals</h3>
+                <p class="text-emerald-100 text-sm">runningrivels.com</p>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                A running training web app built for athletes to track workouts, goals, and friendly progress on both desktop and mobile devices.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a href="https://runningrivels.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-brand-dark hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                  Visit Live Site &#8599;
+                </a>
+                <button data-project="running" type="button" class="project-info-btn px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors cursor-pointer">
+                  Project Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- The Caiman Chronicle -->
+          <article class="card-lift rounded-2xl border border-slate-200 overflow-hidden bg-white flex flex-col">
+            <div class="h-44 bg-gradient-to-br from-blue-700 to-indigo-950 p-6 flex flex-col justify-between text-white">
+              <span class="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">Digital Publication</span>
+              <div>
+                <h3 class="text-2xl font-extrabold">The Caiman Chronicle</h3>
+                <p class="text-blue-100 text-sm">caimanchronicle.org</p>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <p class="text-sm text-slate-600 leading-relaxed flex-1">
+                A digital student newspaper platform built for easy article reading, clear navigation across stories, and clean mobile formatting.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a href="https://caimanchronicle.org" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-brand-dark hover:bg-slate-800 text-white text-sm font-semibold transition-colors">
+                  Visit Live Site &#8599;
+                </a>
+                <button data-project="caiman" type="button" class="project-info-btn px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors cursor-pointer">
+                  Project Details
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-16 sm:py-20 bg-brand-soft border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-blue">Simple Pricing</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">One-Time Packages</h2>
+          <p class="mt-2 text-slate-600">Straightforward pricing with no hidden agency retainers. Click any plan to load it into the calculator.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Starter -->
+          <div class="card-lift rounded-2xl bg-white border border-slate-200 p-7 flex flex-col">
+            <h3 class="text-lg font-bold text-brand-dark">Starter Landing Page</h3>
+            <p class="mt-1 text-sm text-slate-500">Great for nonprofits, clubs &amp; new ideas</p>
+            <div class="mt-5">
+              <span class="text-4xl font-extrabold text-brand-dark">$125</span>
+              <span class="text-sm text-slate-500"> one-time</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-600 flex-1">
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">&#10003;</span> Single mobile-friendly homepage</li>
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">&#10003;</span> Contact, hours &amp; donate links</li>
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">&#10003;</span> Free preview mockup included</li>
+            </ul>
+            <button data-plan="starter" type="button" class="select-plan-btn mt-7 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-brand-dark hover:text-white text-brand-dark font-semibold text-sm transition-colors cursor-pointer">
+              Select Starter ($125)
+            </button>
+          </div>
+
+          <!-- Complete -->
+          <div class="card-lift rounded-2xl bg-brand-dark text-white border-2 border-brand-blue p-7 flex flex-col shadow-xl">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-bold">Complete Business Site</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-brand-blue text-white text-[11px] font-bold">Popular</span>
+            </div>
+            <p class="mt-1 text-sm text-slate-300">Best for growing local organizations</p>
+            <div class="mt-5">
+              <span class="text-4xl font-extrabold">$250</span>
+              <span class="text-sm text-slate-300"> one-time</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200 flex-1">
+              <li class="flex gap-2"><span class="text-brand-accent font-bold">&#10003;</span> Multi-section / multi-page layout</li>
+              <li class="flex gap-2"><span class="text-brand-accent font-bold">&#10003;</span> Photo gallery, events &amp; FAQs</li>
+              <li class="flex gap-2"><span class="text-brand-accent font-bold">&#10003;</span> Custom domain setup assistance</li>
+              <li class="flex gap-2"><span class="text-brand-accent font-bold">&#10003;</span> Interactive contact &amp; inquiry flow</li>
+            </ul>
+            <button data-plan="business" type="button" class="select-plan-btn mt-7 w-full py-2.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors cursor-pointer">
+              Select Complete ($250)
+            </button>
+          </div>
+
+          <!-- Custom -->
+          <div class="card-lift rounded-2xl bg-white border border-slate-200 p-7 flex flex-col">
+            <h3 class="text-lg font-bold text-brand-dark">Custom Interactive Tool</h3>
+            <p class="mt-1 text-sm text-slate-500">Web apps, trackers &amp; quote builders</p>
+            <div class="mt-5">
+              <span class="text-4xl font-extrabold text-brand-dark">$350+</span>
+              <span class="text-sm text-slate-500"> project</span>
+            </div>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-600 flex-1">
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">&#10003;</span> Custom calculators &amp; dashboards</li>
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">&#10003;</span> Dynamic filtering &amp; modals</li>
+              <li class="flex gap-2"><span class="text-emerald-600 font-bold">&#10003;</span> Tailored scope &amp; revisions</li>
+            </ul>
+            <button data-plan="custom" type="button" class="select-plan-btn mt-7 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-brand-dark hover:text-white text-brand-dark font-semibold text-sm transition-colors cursor-pointer">
+              Select Custom ($350+)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Calculator -->
+    <section id="quote" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-blue">Instant Estimate</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Project &amp; Domain Quote Calculator</h2>
+          <p class="mt-2 text-slate-600">Customize your estimate below, then send it directly from Gmail, iCloud, Yahoo, or Outlook.</p>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-slate-200 bg-brand-soft p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <label for="calcPackage" class="block text-sm font-semibold text-brand-dark">Website Package</label>
+              <select id="calcPackage" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                <option value="125" data-label="Starter Landing Page">Starter Landing Page — $125</option>
+                <option value="250" data-label="Complete Business Site" selected>Complete Business Site — $250</option>
+                <option value="350" data-label="Custom Interactive Tool">Custom Interactive Tool — $350+</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="calcDomain" class="block text-sm font-semibold text-brand-dark">Custom Domain (estimated yearly registrar cost)</label>
+              <select id="calcDomain" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                <option value="0" data-label="I already own a domain">I already own a domain — $0</option>
+                <option value="12" data-label=".com / .org domain (~$12/yr)" selected>.com or .org domain — ~$12/yr</option>
+                <option value="25" data-label="Specialty domain (~$25/yr)">Specialty domain (.studio, .co, etc.) — ~$25/yr</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="calcPages" class="block text-sm font-semibold text-brand-dark">
+                Extra Sections / Pages: <span id="calcPagesVal" class="text-brand-blue font-bold">0</span>
+              </label>
+              <input id="calcPages" type="range" min="0" max="5" step="1" value="0" class="mt-2 w-full accent-brand-blue cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>0 included</span>
+                <span>+$30 per extra page</span>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
+              <input id="calcNonprofit" type="checkbox" class="mt-0.5 h-4 w-4 accent-brand-blue rounded cursor-pointer" />
+              <span class="text-sm">
+                <span class="font-semibold text-brand-dark block">Nonprofit / Community Service Discount</span>
+                <span class="text-xs text-slate-500">Apply a 20% discount for local 501(c)(3) clubs &amp; rescues</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="md:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Estimated Total</p>
+              <p id="calcTotal" class="mt-2 text-5xl font-extrabold text-brand-dark">$262</p>
+              <p id="calcBreakdown" class="mt-3 text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+
+            <div class="mt-6 space-y-2.5">
+              <button id="sendQuoteEmailBtn" type="button" class="w-full py-3 rounded-xl bg-brand-blue hover:bg-brand-indigo text-white font-bold text-sm shadow-sm transition-colors cursor-pointer">
+                Send This Quote via Email
+              </button>
+              <button id="copyQuoteBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors cursor-pointer">
+                Copy Quote Summary
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section id="payment" class="py-16 sm:py-20 bg-brand-soft border-y border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-blue">Easy Payments</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Pay Only After You Approve</h2>
+          <p class="mt-2 text-slate-600">No payment is required for your initial homepage preview. When you're ready to launch, choose PayPal or Zelle.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-flex px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">PayPal</span>
+              <h3 class="mt-3 text-lg font-bold text-brand-dark">Pay via PayPal</h3>
+              <p class="mt-1 text-sm text-slate-600">Send directly to our PayPal email address:</p>
+              <p class="mt-3 font-mono text-sm font-semibold text-brand-dark bg-slate-100 rounded-lg px-3 py-2 break-all">lindsay5396@yahoo.com</p>
+            </div>
+            <button data-copy="lindsay5396@yahoo.com" data-label="PayPal email" type="button" class="copy-btn mt-5 w-full py-2.5 rounded-xl bg-brand-blue hover:bg-brand-indigo text-white font-semibold text-sm transition-colors cursor-pointer">
+              Copy PayPal Email
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-flex px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">Zelle</span>
+              <h3 class="mt-3 text-lg font-bold text-brand-dark">Pay via Zelle</h3>
+              <p class="mt-1 text-sm text-slate-600">Send directly with zero fees to:</p>
+              <p class="mt-3 font-mono text-sm font-semibold text-brand-dark bg-slate-100 rounded-lg px-3 py-2 break-all">jamescosley22@gmail.com</p>
+            </div>
+            <button data-copy="jamescosley22@gmail.com" data-label="Zelle email" type="button" class="copy-btn mt-5 w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+              Copy Zelle Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-blue">Get In Touch</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Send an Email</h2>
+          <p class="mt-2 text-slate-600">Fill this out and pick your email provider (Gmail, iCloud, Yahoo, or Outlook) to open it ready to send in a new tab.</p>
+        </div>
+
+        <form id="contactForm" class="mt-8 rounded-3xl border border-slate-200 bg-brand-soft p-6 sm:p-8 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactName" class="block text-sm font-semibold text-brand-dark">Your Name</label>
+              <input id="contactName" type="text" placeholder="Jane Doe" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+            </div>
+            <div>
+              <label for="contactOrg" class="block text-sm font-semibold text-brand-dark">Business or Nonprofit</label>
+              <input id="contactOrg" type="text" placeholder="Organization name" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contactSubject" class="block text-sm font-semibold text-brand-dark">Subject</label>
+            <input id="contactSubject" type="text" value="Free Homepage Preview Request" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+          </div>
+
+          <div>
+            <label for="contactMessage" class="block text-sm font-semibold text-brand-dark">Message</label>
+            <textarea id="contactMessage" rows="4" placeholder="Tell me a little about your organization or what you'd like on your homepage..." class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-blue hover:bg-brand-indigo text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer">
+            Choose Email App &amp; Send
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 sm:py-20 bg-brand-soft border-t border-slate-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-3xl font-extrabold text-brand-dark text-center tracking-tight">Frequently Asked Questions</h2>
+        <div class="mt-8 space-y-3">
+          <div class="faq-item rounded-2xl bg-white border border-slate-200 overflow-hidden" data-open="false">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-brand-dark cursor-pointer">
+              <span>Is the homepage preview really free?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-sm text-slate-600 leading-relaxed">Yes. I build a quick preview mockup first so you can see how your site looks on desktop and mobile before spending anything. There's zero obligation if it isn't the right fit.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white border border-slate-200 overflow-hidden" data-open="false">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-brand-dark cursor-pointer">
+              <span>How do I pay once I'm happy with the site?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-sm text-slate-600 leading-relaxed">Payments are accepted via PayPal (lindsay5396@yahoo.com) or Zelle (jamescosley22@gmail.com) once you approve the final design.</p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white border border-slate-200 overflow-hidden" data-open="false">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-brand-dark cursor-pointer">
+              <span>Do I have to buy a custom domain?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-content px-5">
+              <p class="pb-4 text-sm text-slate-600 leading-relaxed">If you already own a domain, I'll connect it for free. If you need a new one, typical .com or .org domains cost around $12/year directly from a registrar, and I can walk you through connecting it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <p><strong class="text-white">James Cosley Studio</strong> &middot; Ramona, California</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <button id="footerEmailBtn" type="button" class="text-blue-400 hover:text-blue-300 font-medium cursor-pointer">jamescosley22@gmail.com</button>
+          <a href="#top" class="hover:text-white transition-colors">Back to top &uarr;</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Email Provider Picker Modal -->
+  <div id="emailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-5 bg-brand-dark text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg">Which email do you use?</h3>
+          <p class="text-xs text-slate-300 mt-0.5">We'll open your email in a new tab ready to send to jamescosley22@gmail.com</p>
+        </div>
+        <button id="closeEmailModal" type="button" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-2.5">
+        <button data-provider="gmail" type="button" class="provider-btn w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-red-400 hover:bg-red-50/50 transition-colors cursor-pointer">
+          <span class="flex items-center gap-3 font-semibold text-brand-dark">
+            <span class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center font-extrabold text-sm">G</span>
+            Gmail
+          </span>
+          <span class="text-xs text-slate-500">Opens new tab &#8599;</span>
+        </button>
+
+        <button data-provider="icloud" type="button" class="provider-btn w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 transition-colors cursor-pointer">
+          <span class="flex items-center gap-3 font-semibold text-brand-dark">
+            <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center font-extrabold text-sm">iC</span>
+            iCloud Mail
+          </span>
+          <span class="text-xs text-slate-500">Copies text &amp; opens &#8599;</span>
+        </button>
+
+        <button data-provider="yahoo" type="button" class="provider-btn w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-purple-400 hover:bg-purple-50/50 transition-colors cursor-pointer">
+          <span class="flex items-center gap-3 font-semibold text-brand-dark">
+            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold text-sm">Y!</span>
+            Yahoo Mail
+          </span>
+          <span class="text-xs text-slate-500">Opens new tab &#8599;</span>
+        </button>
+
+        <button data-provider="outlook" type="button" class="provider-btn w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition-colors cursor-pointer">
+          <span class="flex items-center gap-3 font-semibold text-brand-dark">
+            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold text-sm">O</span>
+            Outlook / Hotmail
+          </span>
+          <span class="text-xs text-slate-500">Opens new tab &#8599;</span>
+        </button>
+
+        <button data-provider="mailto" type="button" class="provider-btn w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50 transition-colors cursor-pointer">
+          <span class="flex items-center gap-3 font-semibold text-brand-dark">
+            <span class="w-8 h-8 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center font-extrabold text-sm">@</span>
+            Default Mail App
+          </span>
+          <span class="text-xs text-slate-500">Apple Mail / PC</span>
+        </button>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500 truncate">To: jamescosley22@gmail.com</span>
+          <button id="copyEmailMessageBtn" type="button" class="shrink-0 text-xs font-semibold text-brand-blue hover:text-brand-indigo cursor-pointer">
+            Copy message text
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <section id="work">
-    <div class="sec-head">
-      <h2>Websites I Built</h2>
-      <p>Live sites with their own domains, designed, coded, and shipped from scratch.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-body">
-          <div>
-            <div class="tag-row">
-              <span class="tag">Running App</span>
-              <span class="tag">Custom Domain</span>
-            </div>
-            <h3>Running Rivals</h3>
-            <p>
-              A live training site where runners match PRs from the 100m to the marathon, log workouts, import Strava, and race weekly mileage.
-            </p>
-          </div>
-          <a href="https://runningrivels.com" target="_blank" class="card-link">runningrivels.com →</a>
-        </div>
+  <!-- Project Details Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 bg-brand-soft border-b border-slate-200 flex items-center justify-between">
+        <h3 id="projectModalTitle" class="font-bold text-lg text-brand-dark"></h3>
+        <button id="closeProjectModal" type="button" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
       </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div>
-            <div class="tag-row">
-              <span class="tag">Editorial & News</span>
-              <span class="tag">Custom Domain</span>
-            </div>
-            <h3>The Caiman Chronicle</h3>
-            <p>
-              A full-featured digital student newspaper complete with dedicated sports coverage, daily word puzzles, and clean mobile navigation.
-            </p>
-          </div>
-          <a href="https://caimanchronicle.org" target="_blank" class="card-link">caimanchronicle.org →</a>
+      <div class="p-6">
+        <p id="projectModalUrl" class="text-xs font-semibold text-brand-blue uppercase tracking-wider"></p>
+        <p id="projectModalDesc" class="mt-3 text-sm text-slate-600 leading-relaxed"></p>
+        <div class="mt-6 flex justify-end gap-2">
+          <a id="projectModalLink" href="https://runningrivels.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-indigo text-white text-sm font-semibold">
+            Open Site &#8599;
+          </a>
+          <button id="projectModalCloseBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">
+            Close
+          </button>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="pricing">
-    <div class="sec-head">
-      <h2>Simple, Transparent Pricing</h2>
-      <p>The website is a one-time payment via PayPal or Zelle. The web address is a separate yearly cost, and you own both.</p>
-    </div>
-
-    <div class="domain-box">
-      <label for="wantedUrl">Website address you want</label>
-      <input id="wantedUrl" type="text" placeholder="yourbusiness.com" autocomplete="off" />
-      <p class="quote" id="domainQuote">Type an address to see the yearly price.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="price-card">
-        <h3>Starter Landing Page</h3>
-        <div class="price">$125 <span>one-time</span></div>
-        <p style="color:var(--muted); font-size:0.9rem;">Ideal for local contractors, tutors, and solo businesses.</p>
-        <ul class="feat-list">
-          <li>Custom 1-page mobile-friendly design</li>
-          <li>Services, hours, location & contact info</li>
-          <li>Click-to-call & direct inquiry form</li>
-          <li>Custom domain & SSL setup</li>
-          <li>Delivered in 3–5 days</li>
-        </ul>
-        <div class="pay-btn-group">
-          <button type="button" class="btn-paypal pay-btn" data-pkg="starter" data-method="paypal">Pay $125 with PayPal</button>
-          <button type="button" class="btn-zelle pay-btn" data-pkg="starter" data-method="zelle">Pay $125 with Zelle</button>
-        </div>
-      </div>
-
-      <div class="price-card featured">
-        <div class="badge-pop">Most Popular</div>
-        <h3>Complete Business Site</h3>
-        <div class="price">$250 <span>one-time</span></div>
-        <p style="color:var(--muted); font-size:0.9rem;">Best for restaurants, retail shops, and growing local brands.</p>
-        <ul class="feat-list">
-          <li>Up to 5 custom pages (Home, Menu/Services, About, Gallery, Contact)</li>
-          <li>Google Maps & social media integration</li>
-          <li>Search-engine friendly setup (local SEO)</li>
-          <li>2 rounds of design revisions included</li>
-          <li>30 days of free text & photo updates</li>
-        </ul>
-        <div class="pay-btn-group">
-          <button type="button" class="btn-paypal pay-btn" data-pkg="complete" data-method="paypal">Pay $250 with PayPal</button>
-          <button type="button" class="btn-zelle pay-btn" data-pkg="complete" data-method="zelle">Pay $250 with Zelle</button>
-        </div>
-      </div>
-
-      <div class="price-card">
-        <h3>Custom Interactive Tool</h3>
-        <div class="price">$350+ <span>project</span></div>
-        <p style="color:var(--muted); font-size:0.9rem;">For clubs, schools, or businesses needing custom features.</p>
-        <ul class="feat-list">
-          <li>Custom quote calculators or booking pages</li>
-          <li>Interactive quizzes, forms, or directories</li>
-          <li>Custom branding & tailored UI design</li>
-          <li>Full source code handoff</li>
-        </ul>
-        <div class="pay-btn-group">
-          <button type="button" class="btn-paypal pay-btn" data-pkg="custom" data-method="paypal">Pay $350 with PayPal</button>
-          <button type="button" class="btn-zelle pay-btn" data-pkg="custom" data-method="zelle">Pay $350 with Zelle</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="payment-methods-box" id="paymentDetails">
-      <div class="pm-card">
-        <div>
-          <h4>Pay with PayPal</h4>
-          <p>Fast online payment using PayPal balance, debit, or credit card.</p>
-        </div>
-        <div class="pm-detail">
-          Send to: <strong id="paypalTarget">lindsay5396@yahoo.com</strong><br />
-          <span id="paypalSummary" style="color:var(--muted); font-size:0.86rem;">Note: Complete Business Site ($250.00)</span>
-        </div>
-        <button type="button" class="btn-paypal" id="copyPaypalBtn" style="width:100%;">Copy PayPal Email</button>
-      </div>
-
-      <div class="pm-card">
-        <div>
-          <h4>Pay with Zelle</h4>
-          <p>No fees—send directly from your banking app with your business name in the memo.</p>
-        </div>
-        <div class="pm-detail">
-          Send to: <strong id="zelleTarget">jamescosley22@gmail.com</strong><br />
-          <span id="zelleSummary" style="color:var(--muted); font-size:0.86rem;">Memo: Complete Business Site ($250.00)</span>
-        </div>
-        <button type="button" class="btn-zelle" id="copyZelleBtn" style="width:100%;">Copy Zelle Email</button>
-      </div>
-
-      <div class="pm-status" id="paymentMsg"></div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="sec-head">
-      <h2>Frequently Asked Questions</h2>
-      <p>Quick answers about how projects work.</p>
-    </div>
-
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>How long does it take to build a website?</summary>
-        <p>Most single-page sites take 3–5 days, and larger multi-page or interactive projects take about 1–2 weeks depending on revisions.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Will my website work on phones and tablets?</summary>
-        <p>Yes. Every layout is built to be mobile-responsive so text, buttons, and navigation adapt cleanly to phones, tablets, and desktops.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Can I update my text and photos later?</summary>
-        <p>Yes. You get the full clean source code, and I can also help make text or photo updates whenever you need them.</p>
-      </details>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact-box">
-      <div>
-        <h2 style="font-size:1.8rem; margin-bottom:12px;">Let’s Build Your Website</h2>
-        <p style="color:var(--muted); margin-bottom:20px;">
-          Tell me a little bit about your business or idea. I’ll put together a free homepage preview so you can see how your new site will look before you pay a dime.
-        </p>
-        <div style="color:#cbd5e1; font-size:0.95rem; display:grid; gap:10px;">
-          <div><strong>Name:</strong> James Cosley</div>
-          <div><strong>Email:</strong> <a href="mailto:jamescosley22@gmail.com" style="color:var(--accent);">jamescosley22@gmail.com</a></div>
-          <div><strong>Location:</strong> Ramona, California</div>
-          <div><strong>Payments:</strong> PayPal & Zelle</div>
-          <div><strong>Turnaround:</strong> 3–7 Days for Most Sites</div>
-          <div><strong>Hosting Setup:</strong> Free or Low-Cost Hosting Options</div>
-        </div>
-      </div>
-
-      <form id="inquiryForm">
-        <div class="form-group">
-          <label for="bizName">Your Name / Business Name</label>
-          <input type="text" id="bizName" required placeholder="e.g., Main Street Auto Care" />
-        </div>
-        <div class="form-group">
-          <label for="bizEmail">Email or Phone Number</label>
-          <input type="text" id="bizEmail" required placeholder="you@example.com or (760) 555-0199" />
-        </div>
-        <div class="form-group">
-          <label for="bizUrl">Website address you want</label>
-          <input type="text" id="bizUrl" placeholder="yourbusiness.com" autocomplete="off" />
-          <p class="quote" id="formQuote"></p>
-        </div>
-        <div class="form-group">
-          <label for="pkg">Package Interested In</label>
-          <select id="pkg">
-            <option value="starter">Starter Landing Page ($125)</option>
-            <option value="complete" selected>Complete Business Site ($250)</option>
-            <option value="custom">Custom Interactive Tool ($350+)</option>
-            <option value="unsure">Not Sure Yet — Free Mockup</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="payMethod">Preferred Payment Method</label>
-          <select id="payMethod">
-            <option value="PayPal">PayPal</option>
-            <option value="Zelle">Zelle</option>
-            <option value="Decide Later" selected>Decide Later</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="details">What do you need on your website?</label>
-          <textarea id="details" rows="3" placeholder="Tell me about your services, menu, or goals..."></textarea>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-          <button type="button" class="btn-paypal" id="formPaypalBtn">Pay with PayPal</button>
-          <button type="button" class="btn-zelle" id="formZelleBtn">Pay with Zelle</button>
-        </div>
-        <button type="submit" class="btn-outline" style="width:100%;">Send Message Instead</button>
-        <p id="formMsg" style="margin-top:10px; font-size:0.9rem; color:var(--emerald); font-weight:600;"></p>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 James Cosley Web Studio · Built with clean HTML, CSS & JavaScript
-  </footer>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-brand-dark text-white text-sm font-medium shadow-xl"></div>
 
   <script>
-    var PAYMENT_CONFIG = {
-      paypalEmail: "lindsay5396@yahoo.com",
-      zelleInfo: "jamescosley22@gmail.com"
+    const STUDIO_EMAIL = 'jamescosley22@gmail.com';
+    let activeEmailDraft = {
+      subject: 'Website Inquiry — James Cosley Studio',
+      body: 'Hi James,\n\nI would love to learn more about getting a website / free homepage preview.\n\nThanks!'
     };
 
-    var PACKAGES = {
-      starter: { label: "Starter Landing Page", amount: 125 },
-      complete: { label: "Complete Business Site", amount: 250 },
-      custom: { label: "Custom Interactive Tool", amount: 350 },
-      unsure: { label: "Not Sure Yet \u2014 Free Mockup", amount: 0 }
+    const PROJECT_INFO = {
+      running: {
+        title: 'Running Rivals',
+        urlText: 'runningrivels.com',
+        url: 'https://runningrivels.com',
+        desc: 'A custom web app designed for runners to log training, compare milestones, and stay motivated with a clean mobile-first interface.'
+      },
+      caiman: {
+        title: 'The Caiman Chronicle',
+        urlText: 'caimanchronicle.org',
+        url: 'https://caimanchronicle.org',
+        desc: 'A digital student newspaper built for fast loading, clean article layouts, and easy reading across phones, tablets, and laptops.'
+      }
     };
 
-    var YEARLY = {
-      com: { year: 11.17, first: 11.17 },
-      net: { year: 11.86, first: 11.86 },
-      org: { year: 11.20, first: 8.50 },
-      io: { year: 50.00, first: 32.00 },
-      co: { year: 30.00, first: 30.00 },
-      ai: { year: 80.00, first: 80.00 },
-      xyz: { year: 13.50, first: 13.50 },
-      info: { year: 21.20, first: 21.20 },
-      me: { year: 16.56, first: 16.56 },
-      cc: { year: 8.00, first: 8.00 },
-      dev: { year: 12.20, first: 12.20 }
-    };
-
-    function money(n) {
-      return "$" + n.toFixed(2);
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function cleanHost(value) {
-      return value.trim().toLowerCase()
-        .replace(/^https?:\/\//, "")
-        .replace(/^www\./, "")
-        .split("/")[0]
-        .replace(/[^a-z0-9.-]/g, "");
-    }
-
-    function quoteFor(raw) {
-      var host = cleanHost(raw);
-      if (!host) {
-        return { html: "Type an address to see the yearly price.", text: "" };
-      }
-      var parts = host.split(".").filter(Boolean);
-      if (parts.length < 2) {
-        return {
-          html: "Add an ending, like <strong>.com</strong>. A .com is <strong>$11.17 per year</strong>.",
-          text: host + " needs an ending. A .com is $11.17 per year."
-        };
-      }
-      var tld = parts[parts.length - 1];
-      var price = YEARLY[tld];
-      if (!price) {
-        return {
-          html: "I don't have a published yearly price for <strong>." + tld + "</strong>. A .com is <strong>$11.17 per year</strong>.",
-          text: host + ": no listed yearly price for ." + tld + ". A .com is $11.17 per year."
-        };
-      }
-      var yearly = "<strong>" + host + "</strong> is <strong>" + money(price.year) + " per year</strong>.";
-      var text = host + " is " + money(price.year) + " per year.";
-      if (price.first !== price.year) {
-        yearly += " First year is " + money(price.first) + ", then " + money(price.year) + " each year after.";
-        text += " First year " + money(price.first) + ", then " + money(price.year) + " per year.";
-      }
-      yearly += "<small>Cloudflare Registrar price, checked December 2026. The site package is paid once via PayPal or Zelle. The address is paid yearly and stays yours.</small>";
-      return { html: yearly, text: text };
-    }
-
-    function selectedPackage() {
-      return PACKAGES[document.getElementById("pkg").value] || PACKAGES.complete;
-    }
-
-    function renderPaymentSummary() {
-      var pack = selectedPackage();
-      document.getElementById("paypalTarget").textContent = PAYMENT_CONFIG.paypalEmail;
-      document.getElementById("paypalSummary").textContent = pack.amount
-        ? "Note: " + pack.label + " (" + money(pack.amount) + ")"
-        : "Note: Free Mockup / Package TBD";
-      document.getElementById("zelleTarget").textContent = PAYMENT_CONFIG.zelleInfo;
-      document.getElementById("zelleSummary").textContent = pack.amount
-        ? "Memo: " + pack.label + " (" + money(pack.amount) + ")"
-        : "Memo: Free Mockup / Package TBD";
-    }
-
-    function renderQuotes() {
-      var fromPricing = document.getElementById("wantedUrl").value;
-      var fromForm = document.getElementById("bizUrl").value;
-      document.getElementById("domainQuote").innerHTML = quoteFor(fromPricing).html;
-      var formQuote = quoteFor(fromForm);
-      document.getElementById("formQuote").innerHTML = fromForm.trim() ? formQuote.html : "";
-    }
-
-    function selectPackageAndSync(pkgKey, methodLabel) {
-      if (pkgKey && document.getElementById("pkg")) {
-        document.getElementById("pkg").value = pkgKey;
-      }
-      if (methodLabel && document.getElementById("payMethod")) {
-        document.getElementById("payMethod").value = methodLabel;
-      }
-      var url = document.getElementById("wantedUrl").value || document.getElementById("bizUrl").value;
-      if (url && !document.getElementById("bizUrl").value) {
-        document.getElementById("bizUrl").value = url;
-      }
-      renderQuotes();
-      renderPaymentSummary();
-      var domainText = quoteFor(document.getElementById("bizUrl").value || url).text;
-      if (domainText) {
-        document.getElementById("details").placeholder = domainText;
-      }
-    }
-
-    function payWithPayPal(pkgKey) {
-      selectPackageAndSync(pkgKey, "PayPal");
-      var pack = selectedPackage();
-      var paymentMsg = document.getElementById("paymentMsg");
-      paymentMsg.textContent = pack.amount
-        ? "Send " + money(pack.amount) + " via PayPal to " + PAYMENT_CONFIG.paypalEmail + " with \"" + pack.label + "\" in the note."
-        : "Pick a package or send a message below to get started before paying via PayPal.";
-      document.getElementById("paymentDetails").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function payWithZelle(pkgKey) {
-      selectPackageAndSync(pkgKey, "Zelle");
-      var pack = selectedPackage();
-      var paymentMsg = document.getElementById("paymentMsg");
-      paymentMsg.textContent = pack.amount
-        ? "Send " + money(pack.amount) + " via Zelle to " + PAYMENT_CONFIG.zelleInfo + " with \"" + pack.label + "\" in the memo."
-        : "Pick a package or send a message below to get started before paying via Zelle.";
-      document.getElementById("paymentDetails").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function copyText(value, label) {
-      var msg = document.getElementById("paymentMsg");
+    function copyText(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(function () {
-          msg.textContent = "Copied " + label + " info: " + value;
-        }).catch(function () {
-          msg.textContent = label + " info: " + value;
-        });
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
       } else {
-        msg.textContent = label + " info: " + value;
+        fallbackCopy(text, successMsg);
       }
     }
 
-    document.getElementById("wantedUrl").addEventListener("input", function () {
-      document.getElementById("bizUrl").value = this.value;
-      renderQuotes();
-    });
-    document.getElementById("bizUrl").addEventListener("input", function () {
-      document.getElementById("wantedUrl").value = this.value;
-      renderQuotes();
-    });
-    document.getElementById("pkg").addEventListener("change", renderPaymentSummary);
+    function fallbackCopy(text, successMsg) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'absolute';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Copy failed — please copy manually: ' + text);
+      }
+      document.body.removeChild(area);
+    }
 
-    document.querySelectorAll(".pay-btn").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var pkg = button.getAttribute("data-pkg");
-        var method = button.getAttribute("data-method");
-        if (method === "paypal") {
-          payWithPayPal(pkg);
-        } else {
-          payWithZelle(pkg);
-        }
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuIconOpen.classList.toggle('hidden', open);
+      menuIconClose.classList.toggle('hidden', !open);
+    }
+    mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    // Email modal controls
+    const emailModal = document.getElementById('emailModal');
+
+    function openEmailPicker(subject, body) {
+      setMobileMenu(false);
+      activeEmailDraft = {
+        subject: subject || 'Website Inquiry — James Cosley Studio',
+        body: body || 'Hi James,\n\nI would love to get a free homepage preview for my organization.\n\nThanks!'
+      };
+      emailModal.classList.remove('hidden');
+    }
+
+    function closeEmailPicker() {
+      emailModal.classList.add('hidden');
+    }
+
+    function getDraftFromContactForm() {
+      const name = document.getElementById('contactName').value.trim();
+      const org = document.getElementById('contactOrg').value.trim();
+      const subject = document.getElementById('contactSubject').value.trim() || 'Free Homepage Preview Request';
+      const msg = document.getElementById('contactMessage').value.trim();
+      const lines = ['Hi James,', ''];
+      if (msg) {
+        lines.push(msg);
+      } else {
+        lines.push('I would love to see a free homepage preview for my website.');
+      }
+      if (org) lines.push('', 'Organization: ' + org);
+      if (name) lines.push('', 'Best,', name);
+      return { subject, body: lines.join('\n') };
+    }
+
+    ['navEmailBtn', 'mobileEmailBtn', 'heroPreviewBtn', 'footerEmailBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => {
+        const draft = getDraftFromContactForm();
+        openEmailPicker(draft.subject, draft.body);
       });
     });
 
-    document.getElementById("formPaypalBtn").addEventListener("click", function () {
-      payWithPayPal(document.getElementById("pkg").value);
-    });
-    document.getElementById("formZelleBtn").addEventListener("click", function () {
-      payWithZelle(document.getElementById("pkg").value);
-    });
-
-    document.getElementById("copyPaypalBtn").addEventListener("click", function () {
-      copyText(PAYMENT_CONFIG.paypalEmail, "PayPal");
-    });
-    document.getElementById("copyZelleBtn").addEventListener("click", function () {
-      copyText(PAYMENT_CONFIG.zelleInfo, "Zelle");
-    });
-
-    document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      var name = document.getElementById("bizName").value;
-      var contact = document.getElementById("bizEmail").value;
-      var pack = selectedPackage();
-      var method = document.getElementById("payMethod").value;
-      var details = document.getElementById("details").value;
-      var domainText = quoteFor(document.getElementById("bizUrl").value).text || "No address yet";
-      var subject = encodeURIComponent("Website Inquiry from " + name + " (" + pack.label + ")");
-      var body = encodeURIComponent(
-        "Name/Business: " + name +
-        "\nContact: " + contact +
-        "\nPackage: " + pack.label +
-        "\nSite price: " + (pack.amount ? money(pack.amount) + " one-time" : "Not chosen") +
-        "\nPreferred payment: " + method +
-        "\nWebsite address: " + domainText +
-        "\n\nProject Details:\n" + details
-      );
-      document.getElementById("formMsg").textContent = "Opening your email app to send your request...";
-      window.location.href = "mailto:jamescosley22@gmail.com?subject=" + subject + "&body=" + body;
+      const draft = getDraftFromContactForm();
+      openEmailPicker(draft.subject, draft.body);
     });
 
-    renderPaymentSummary();
-  </script>
+    document.getElementById('closeEmailModal').addEventListener('click', closeEmailPicker);
+    emailModal.addEventListener('click', (e) => {
+      if (e.target === emailModal) closeEmailPicker();
+    });
 
+    document.getElementById('copyEmailMessageBtn').addEventListener('click', () => {
+      const formatted = `To: ${STUDIO_EMAIL}\nSubject: ${activeEmailDraft.subject}\n\n${activeEmailDraft.body}`;
+      copyText(formatted, 'Message copied to clipboard!');
+    });
+
+    document.querySelectorAll('.provider-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const provider = btn.dataset.provider;
+        const to = encodeURIComponent(STUDIO_EMAIL);
+        const su = encodeURIComponent(activeEmailDraft.subject);
+        const body = encodeURIComponent(activeEmailDraft.body);
+        let url = '';
+
+        if (provider === 'gmail') {
+          url = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
+          showToast('Opening Gmail in a new tab...');
+        } else if (provider === 'yahoo') {
+          url = `https://compose.mail.yahoo.com/?to=${to}&subject=${su}&body=${body}`;
+          showToast('Opening Yahoo Mail in a new tab...');
+        } else if (provider === 'outlook') {
+          url = `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${body}`;
+          showToast('Opening Outlook in a new tab...');
+        } else if (provider === 'icloud') {
+          const fullText = `To: ${STUDIO_EMAIL}\nSubject: ${activeEmailDraft.subject}\n\n${activeEmailDraft.body}`;
+          copyText(fullText, 'Copied! Paste into your new iCloud email.');
+          url = 'https://www.icloud.com/mail/';
+        } else {
+          url = `mailto:${STUDIO_EMAIL}?subject=${su}&body=${body}`;
+          showToast('Opening your default email app...');
+        }
+
+        window.open(url, '_blank', 'noopener,noreferrer');
+        closeEmailPicker();
+      });
+    });
+
+    // Quote Calculator
+    const calcPackage = document.getElementById('calcPackage');
+    const calcDomain = document.getElementById('calcDomain');
+    const calcPages = document.getElementById('calcPages');
+    const calcPagesVal = document.getElementById('calcPagesVal');
+    const calcNonprofit = document.getElementById('calcNonprofit');
+    const calcTotal = document.getElementById('calcTotal');
+    const calcBreakdown = document.getElementById('calcBreakdown');
+
+    function getQuoteState() {
+      const pkgVal = Number(calcPackage.value) || 0;
+      const pkgLabel = calcPackage.options[calcPackage.selectedIndex].dataset.label;
+      const domVal = Number(calcDomain.value) || 0;
+      const domLabel = calcDomain.options[calcDomain.selectedIndex].dataset.label;
+      const extraPages = Number(calcPages.value) || 0;
+      const extraCost = extraPages * 30;
+      const baseService = pkgVal + extraCost;
+      const isNonprofit = calcNonprofit.checked;
+      const discount = isNonprofit ? Math.round(baseService * 0.2) : 0;
+      const total = baseService - discount + domVal;
+      return { pkgVal, pkgLabel, domVal, domLabel, extraPages, extraCost, isNonprofit, discount, total };
+    }
+
+    function updateQuote() {
+      const q = getQuoteState();
+      calcPagesVal.textContent = String(q.extraPages);
+      calcTotal.textContent = '$' + q.total + (q.pkgVal === 350 ? '+' : '');
+      const parts = [`${q.pkgLabel} ($${q.pkgVal})`];
+      if (q.extraPages > 0) parts.push(`${q.extraPages} extra page${q.extraPages > 1 ? 's' : ''} (+$${q.extraCost})`);
+      if (q.isNonprofit) parts.push(`Nonprofit discount (-$${q.discount})`);
+      parts.push(q.domVal > 0 ? `Est. domain (~$${q.domVal}/yr)` : 'Existing domain ($0)');
+      calcBreakdown.textContent = parts.join(' • ');
+    }
+
+    [calcPackage, calcDomain, calcPages, calcNonprofit].forEach((el) => {
+      el.addEventListener('input', updateQuote);
+      el.addEventListener('change', updateQuote);
+    });
+    updateQuote();
+
+    // Select plan buttons from Pricing section
+    document.querySelectorAll('.select-plan-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plan = btn.dataset.plan;
+        if (plan === 'starter') calcPackage.value = '125';
+        else if (plan === 'business') calcPackage.value = '250';
+        else calcPackage.value = '350';
+        updateQuote();
+        document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+        showToast('Plan loaded into the Quote Calculator!');
+      });
+    });
+
+    function buildQuoteMessage() {
+      const q = getQuoteState();
+      return [
+        'Hi James,',
+        '',
+        'I put together an estimate on your website calculator:',
+        `- Package: ${q.pkgLabel} ($${q.pkgVal})`,
+        `- Extra pages: ${q.extraPages} (+$${q.extraCost})`,
+        `- Domain: ${q.domLabel}`,
+        q.isNonprofit ? `- Nonprofit 20% discount: -$${q.discount}` : null,
+        `- Estimated total: $${q.total}${q.pkgVal === 350 ? '+' : ''}`,
+        '',
+        'Could we talk about a free homepage preview?',
+        '',
+        'Thanks!'
+      ].filter(Boolean).join('\n');
+    }
+
+    document.getElementById('sendQuoteEmailBtn').addEventListener('click', () => {
+      const q = getQuoteState();
+      openEmailPicker(`Website Quote Request (${q.pkgLabel})`, buildQuoteMessage());
+    });
+
+    document.getElementById('copyQuoteBtn').addEventListener('click', () => {
+      copyText(buildQuoteMessage(), 'Quote summary copied!');
+    });
+
+    // Copy payment emails
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        copyText(btn.dataset.copy, `${btn.dataset.label} copied!`);
+      });
+    });
+
+    // Project detail modal
+    const projectModal = document.getElementById('projectModal');
+    document.querySelectorAll('.project-info-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const info = PROJECT_INFO[btn.dataset.project];
+        if (!info) return;
+        document.getElementById('projectModalTitle').textContent = info.title;
+        document.getElementById('projectModalUrl').textContent = info.urlText;
+        document.getElementById('projectModalDesc').textContent = info.desc;
+        document.getElementById('projectModalLink').href = info.url;
+        projectModal.classList.remove('hidden');
+      });
+    });
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+    }
+    document.getElementById('closeProjectModal').addEventListener('click', closeProjectModal);
+    document.getElementById('projectModalCloseBtn').addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!isOpen));
+      });
+    });
+  </script>
 </body>
 </html>
