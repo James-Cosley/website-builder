@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>James Cosley Studio | Local Web Design in Ramona, CA</title>
+  <meta name="description" content="Clean, mobile-ready websites for local businesses and nonprofits in Ramona and North County San Diego. Free homepage preview before you pay." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://website-builder-bjvl.onrender.com/" />
+  <meta property="og:title" content="James Cosley Studio | Local Web Design in Ramona, CA" />
+  <meta property="og:description" content="Custom, mobile-ready websites with zero monthly platform lock-in. See a free homepage preview first, then pay with PayPal or Zelle only if you love it." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="James Cosley Studio | Local Web Design in Ramona, CA" />
+  <meta name="twitter:description" content="Clean, mobile-ready websites for local businesses and nonprofits. Free homepage preview before you pay." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EJC%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -110,6 +119,35 @@
       </div>
     </section>
 
+    <!-- How It Works -->
+    <section class="bg-brand-soft border-b border-slate-200 py-10 sm:py-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-brand-blue text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="text-sm font-bold text-brand-dark">Send Your Idea or Quote</h3>
+              <p class="mt-0.5 text-xs text-slate-600 leading-relaxed">Pick a package in the calculator or send a quick note about your organization.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-brand-blue text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="text-sm font-bold text-brand-dark">See a Free Preview</h3>
+              <p class="mt-0.5 text-xs text-slate-600 leading-relaxed">Review a real mobile-ready homepage mockup with zero cost or obligation.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-brand-blue text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="text-sm font-bold text-brand-dark">Launch &amp; Pay</h3>
+              <p class="mt-0.5 text-xs text-slate-600 leading-relaxed">Only pay via PayPal or Zelle once you approve the final site and go live.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Work / Portfolio -->
     <section id="work" class="py-16 sm:py-20 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -167,6 +205,17 @@
               </div>
             </div>
           </article>
+        </div>
+
+        <div class="mt-8 rounded-2xl bg-blue-50 border border-blue-200/80 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-blue">Local Community &amp; Nonprofits</p>
+            <h3 class="mt-1 text-base font-bold text-brand-dark">Free Homepage Previews for North County Clubs &amp; Rescues</h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600">I volunteer time building custom previews for local 501(c)(3) nonprofits in Ramona and Escondido—and offer 20% off full site packages in the calculator below.</p>
+          </div>
+          <button id="nonprofitPreviewBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-indigo text-white text-sm font-semibold transition-colors cursor-pointer">
+            Ask About a Preview
+          </button>
         </div>
       </div>
     </section>
@@ -263,7 +312,7 @@
             </div>
 
             <div>
-              <label for="calcDomain" class="block text-sm font-semibold text-brand-dark">Custom Domain / URL Option</label>
+              <label for="calcDomain" class="block text-sm font-semibold text-brand-dark">Custom Domain (estimated yearly registrar cost)</label>
               <select id="calcDomain" class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue">
                 <option value="0" data-label="Free URL (.onrender.com or .streamlit.app)">Free URL (.onrender.com or .streamlit.app) — $0</option>
                 <option value="0" data-label="Free URL (.github.io or .netlify.app)">Free URL (.github.io or .netlify.app) — $0</option>
@@ -472,6 +521,9 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
         <p><strong class="text-white">James Cosley Studio</strong> &middot; Ramona, California</p>
         <div class="flex flex-wrap items-center gap-4">
+          <a href="/terms.html" class="hover:text-white transition-colors">Terms</a>
+          <a href="/privacy.html" class="hover:text-white transition-colors">Privacy</a>
+          <a href="/refunds.html" class="hover:text-white transition-colors">Refunds</a>
           <button id="footerEmailBtn" type="button" class="text-blue-400 hover:text-blue-300 font-medium cursor-pointer">jamescosley22@gmail.com</button>
           <a href="#top" class="hover:text-white transition-colors">Back to top &uarr;</a>
         </div>
@@ -675,7 +727,7 @@
       return { subject, body: lines.join('\n') };
     }
 
-    ['navEmailBtn', 'mobileEmailBtn', 'heroPreviewBtn', 'footerEmailBtn'].forEach((id) => {
+    ['navEmailBtn', 'mobileEmailBtn', 'heroPreviewBtn', 'footerEmailBtn', 'nonprofitPreviewBtn'].forEach((id) => {
       document.getElementById(id).addEventListener('click', () => {
         const draft = getDraftFromContactForm();
         openEmailPicker(draft.subject, draft.body);
